@@ -1,326 +1,1452 @@
-<!doctype html>
-<html lang="en-ZA">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ToursGo | Private Shuttle Service in Johannesburg</title>
-<meta name="description" content="Private point-to-point shuttle trips in Johannesburg and beyond. Two air-conditioned 7-seaters, never shared, with a fixed price upfront.">
+<script>document.documentElement.classList.add("js-motion")</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ToursGo | Private Shuttle Service in Johannesburg, 7-Seater Point-to-Point Trips</title>
+<meta name="description" content="Private point-to-point shuttle trips in Johannesburg and beyond. Two air-conditioned 7-seaters, never shared, with a fixed price upfront. Book on WhatsApp: 083 994 8687.">
+<meta name="google-site-verification" content="kb0Hl-YgG0kYcy7DkzLJOBIFRV8xZrOmgA6qO9LuYNE" />
+<link rel="canonical" href="https://toursgo.co.za/">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toursgo.co.za/">
+<meta property="og:title" content="ToursGo | Private Shuttle Service in Johannesburg">
+<meta property="og:description" content="Private 7-seater shuttles for point-to-point trips. Never shared, fixed price upfront. Book on WhatsApp.">
+<meta property="og:locale" content="en_ZA">
+<meta property="og:site_name" content="ToursGo">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "ToursGo",
+  "description": "Private point-to-point shuttle trips across Johannesburg, run on two 7-seater vehicles.",
+  "url": "https://toursgo.co.za/",
+  "email": "hello@toursgo.co.za",
+  "telephone": "+27839948687",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Johannesburg",
+    "addressRegion": "Gauteng",
+    "addressCountry": "ZA"
+  },
+  "areaServed": { "@type": "City", "name": "Johannesburg" },
+  "contactPoint": [
+    { "@type": "ContactPoint", "telephone": "+27839948687", "contactType": "reservations" },
+    { "@type": "ContactPoint", "telephone": "+27765811531", "contactType": "reservations" }
+  ],
+  "sameAs": ["https://wa.me/27615835581"]
+}
+</script>
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FAF9F6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-html, body { background: #ffffff; }
-:root {
-  --paper: #F1F0EA;
-  --ink: #12141A;
-  --ink-soft: #3d414b;
-  --rule: #a9a8a2;
-  --accent: #FF4B26;
-  --fill: #d8d3cf;
-  --fs: min(14.5vh, 8.1vw);
-  --pad: max(20px, calc(var(--fs) * .27));
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; overflow: hidden; }
-body {
-  font-family: 'Inter', system-ui, sans-serif;
-  color: var(--ink);
-  -webkit-font-smoothing: antialiased;
-}
-a, button { color: inherit; font: inherit; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  :root{
+    --paper: #FAF9F6;
+    --paper-alt: #F1F0EA;
+    --ink: #12141A;
+    --ink-soft: #565b66;
+    --accent: #FF4B26;
+    --accent-ink: #7a2000;
+    --navy: #123C5C;
+    --line: #E2E0D8;
+    --radius: 14px;
+    --maxw: 1180px;
+  }
 
-.stage { position: relative; height: 100%; font-size: var(--fs); overflow: hidden; }
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  h1,h2,h3{
+    font-family: 'Space Grotesk', sans-serif;
+    margin: 0;
+    letter-spacing: -0.02em;
+  }
+  .mono{
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 0.02em;
+  }
+  a{ color: inherit; }
+  img{ max-width:100%; display:block; }
+  :focus-visible{
+    outline: 3px solid var(--navy);
+    outline-offset: 3px;
+  }
 
-/* paper + flowing lines */
-.bg { position: absolute; inset: 0; background: var(--paper); opacity: 0; }
-.bg svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.bg path { fill: none; stroke: #fff; stroke-linecap: round; }
-.bg path.route { stroke: var(--accent); stroke-dasharray: 2 9; animation: drive 22s linear infinite; }
-@keyframes drive { to { stroke-dashoffset: -440; } }
+  .wrap{
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 28px;
+  }
 
-/* nav */
-.nav {
-  position: absolute; top: 0; left: 0; right: 0; z-index: 3;
-  display: flex; justify-content: space-between; align-items: center;
-  padding: max(18px, calc(var(--fs) * .16)) var(--pad) 0;
-  font-size: max(13px, 0.078em); font-weight: 500;
-  transform: translateY(-140%);
-}
-.nav ul { display: flex; gap: 1.9em; list-style: none; align-items: center; }
-.nav a { text-decoration: none; opacity: .86; transition: opacity .2s; }
-.nav a:hover { opacity: 1; }
-.brand { font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: -0.02em; opacity: 1 !important; }
-.brand b { color: var(--accent); font-weight: 700; }
+  /* ---------- NAV ---------- */
+  header{
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(250,249,246,0.86);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .navbar{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    padding: 10px 28px;
+    max-width: var(--maxw);
+    margin: 0 auto;
+  }
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    color: var(--ink);
+  }
+  .logo svg{
+    height: 68px;
+    width: auto;
+    display:block;
+  }
+  header .navbar .logo svg{ height: 42px; }
+  .footer-brand .logo svg{ height: 58px; }
+  nav.links{
+    display:flex;
+    gap: 30px;
+    font-size: 0.92rem;
+    font-weight:500;
+  }
+  nav.links a{ text-decoration:none; color: var(--ink-soft); transition: color .2s; }
+  nav.links a:hover{ color: var(--ink); }
+  .nav-cta{
+    background: var(--ink);
+    color: var(--paper);
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-weight:600;
+    font-size:0.88rem;
+    text-decoration:none;
+    white-space:nowrap;
+  }
+  @media (max-width: 820px){
+    nav.links{ display:none; }
+  }
 
-/* hero word */
-.hero {
-  position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%);
-  display: flex; flex-direction: column; align-items: center; z-index: 2;
-}
-h1 { font-weight: inherit; }
-.row {
-  display: flex; align-items: center; column-gap: 0.026em;
-  font-family: 'Space Grotesk', sans-serif; font-weight: 700;
-  letter-spacing: -0.055em; line-height: 0.8;
-}
-.part { display: block; white-space: nowrap; }
-.part.go { letter-spacing: -0.04em; }
-.pill {
-  position: relative; flex: none; display: block;
-  height: 1.62em; width: 0.012em;
-  border: 0; border-radius: 999px; overflow: hidden; cursor: pointer;
-  background: var(--fill);
-  clip-path: inset(50% 0 round 999px);
-}
-.pill video {
-  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  object-fit: cover; object-position: center 62%;
-  pointer-events: none;
-}
-.pill .hair { position: absolute; inset: 0; background: #b9b9b9; }
-.pin {
-  position: absolute; top: 50%; transform: translateY(-50%);
-  display: grid; place-items: center;
-  width: 0.2em; height: 0.2em; border-radius: 50%;
-  font: 500 0.085em/1 'IBM Plex Mono', monospace; letter-spacing: 0;
-  color: var(--ink); background: rgba(255,255,255,.88);
-  opacity: 0;
-}
-.pin { width: 2.3em; height: 2.3em; }
-.pin.a { left: 1.4em; }
-.pin.b { right: 1.4em; background: var(--accent); color: #fff; }
-.meta {
-  margin-top: calc(var(--fs) * .3);
-  font: 500 max(11px, 0.068em)/1 'IBM Plex Mono', monospace;
-  letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft);
-  opacity: 0;
-}
-.meta i { font-style: normal; color: var(--accent); }
+  /* ---------- HERO ---------- */
+  .hero{
+    position: relative;
+    padding: 76px 0 40px;
+  }
+  @media (max-width: 640px){
+    .hero{ padding: 52px 0 32px; }
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 50px;
+    align-items:center;
+  }
+  @media (max-width: 900px){
+    .hero-grid{ grid-template-columns: 1fr; }
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent-ink);
+    background: #FFEBE3;
+    border: 1px solid #FFD2C0;
+    padding: 6px 12px;
+    border-radius: 999px;
+    margin-bottom: 22px;
+  }
+  .eyebrow .pulse{
+    width:6px;height:6px;border-radius:50%;
+    background: var(--accent);
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{ opacity:1; transform:scale(1); }
+    50%{ opacity:.4; transform:scale(0.7); }
+  }
+  h1.headline{
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    line-height: 1.02;
+    font-weight: 700;
+  }
+  h1.headline .strike{
+    position: relative;
+    white-space: nowrap;
+  }
+  h1.headline em{
+    font-style: normal;
+    color: var(--accent);
+  }
+  .hero-sub{
+    margin-top: 22px;
+    font-size: 1.12rem;
+    line-height:1.6;
+    color: var(--ink-soft);
+    max-width: 46ch;
+  }
+  .hero-ctas{
+    margin-top: 34px;
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .btn-primary{
+    background: var(--ink);
+    color: var(--paper);
+    padding: 15px 26px;
+    border-radius: 999px;
+    font-weight:600;
+    text-decoration:none;
+    font-size: 0.98rem;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition: transform .18s ease, background .18s ease;
+    border: none;
+    cursor:pointer;
+  }
+  .btn-primary:hover{ background: var(--accent); transform: translateY(-2px); }
+  .btn-ghost{
+    padding: 15px 24px;
+    border-radius: 999px;
+    font-weight:600;
+    text-decoration:none;
+    font-size:0.98rem;
+    border: 1.5px solid var(--line);
+    color: var(--ink);
+    transition: border-color .18s ease, background .18s ease;
+  }
+  .btn-ghost:hover{ border-color: var(--ink); background: #fff; }
 
-/* footer */
-.foot {
-  position: absolute; left: var(--pad); right: var(--pad); bottom: 0.2em; z-index: 3;
-  display: flex; align-items: flex-end; gap: 0.26em;
-  transform: translateY(160%);
-}
-.foot p {
-  width: 1.9em; flex: none;
-  font-size: max(13px, 0.074em); line-height: 1.5; color: var(--ink-soft);
-}
-.foot p::first-letter {
-  float: left; font: 700 3.1em/0.8 'Space Grotesk', sans-serif;
-  margin: 0.04em 0.08em 0 0; color: var(--ink);
-}
-.foot p { width: auto; max-width: 25em; }
-.rule { flex: 1; height: 1px; background: var(--rule); margin-bottom: 0.12em; transform: scaleX(0); }
-.actions { display: flex; align-items: center; gap: 1.1em; flex: none; font-size: max(13px, 0.078em); }
-.call { text-decoration: none; font-weight: 500; white-space: nowrap; }
-.call span { font-family: 'IBM Plex Mono', monospace; font-weight: 400; }
-.btn {
-  display: inline-flex; align-items: center; gap: .55em; white-space: nowrap;
-  padding: 0.95em 1.5em; border-radius: 999px;
-  background: #1b1b1b; color: #fff; text-decoration: none; font-weight: 600;
-  transition: background .25s, transform .25s;
-}
-.btn:hover { background: #000; transform: translateY(-1px); }
-.btn svg { width: 1.05em; height: 1.05em; transition: transform .25s; }
-.btn:hover svg { transform: translateX(3px); }
+  /* route visual */
+  .route-box{
+    position:relative;
+    background: linear-gradient(180deg,#fff, var(--paper-alt));
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 30px 26px 26px;
+    overflow: hidden;
+  }
+  .route-box::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image: radial-gradient(circle, #d8d4c8 1px, transparent 1px);
+    background-size: 18px 18px;
+    opacity: .5;
+  }
+  .route-labels{
+    display:flex;
+    justify-content: space-between;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.74rem;
+    color: var(--ink-soft);
+    position:relative;
+    z-index:2;
+  }
+  .route-labels .pin-label b{
+    display:block;
+    color: var(--ink);
+    font-size: 0.92rem;
+    font-family:'Space Grotesk', sans-serif;
+    margin-top: 2px;
+  }
+  .route-svg-wrap{
+    position:relative;
+    z-index:2;
+    margin: 14px 0 4px;
+  }
+  .route-meta{
+    display:flex;
+    justify-content: space-between;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.74rem;
+    color: var(--ink-soft);
+    position:relative;
+    z-index:2;
+    border-top: 1px dashed var(--line);
+    padding-top: 14px;
+    margin-top: 10px;
+  }
+  .route-meta strong{ color: var(--ink); font-weight:600; }
 
-/* phone */
-@media (max-width: 720px) {
-  .stage { --fs: min(15.4vw, 9vh); --pad: 20px; }
-  .nav { padding-top: 18px; font-size: 12.5px; }
-  .nav ul.right { display: none; }
-  .nav ul { gap: 1.2em; }
-  .nav .hide-sm { display: none; }
-  .hero { top: 44%; width: 100%; }
-  .row { flex-direction: column; column-gap: 0; row-gap: 0.03em; }
-  .pill { width: calc(100vw - 40px); height: 1.5px; clip-path: inset(0 50% round 999px); border-radius: 0.3em; }
-  .pin { font-size: 11px; }
-  .pin.a { left: 14px; } .pin.b { right: 14px; }
-  .meta { font-size: 10.5px; letter-spacing: .1em; margin-top: calc(var(--fs) * .32); }
-  .foot { flex-wrap: wrap; bottom: 18px; gap: 14px; }
-  .foot p { width: 100%; max-width: none; font-size: 13px; }
-  .rule { margin-bottom: 0; align-self: center; }
-  .actions { font-size: 13px; gap: 14px; }
-  .btn { padding: 0 18px; height: 40px; }
-  .call .lbl { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .bg path.route { animation: none; }
-}
+  #route-path{
+    fill:none;
+    stroke: var(--ink);
+    stroke-width: 2.5;
+    stroke-dasharray: 9 9;
+    stroke-linecap: round;
+    stroke-dashoffset: 0;
+    animation: dash-move 1.4s linear infinite;
+  }
+  @keyframes dash-move{
+    to{ stroke-dashoffset: -36; }
+  }
+  #route-van{
+    offset-path: path('M8,58 C 70,10 150,110 214,40 C 260,-4 300,20 336,52');
+    offset-rotate: 0deg;
+    animation: van-travel 3.6s ease-in-out infinite;
+  }
+  @keyframes van-travel{
+    0%{ offset-distance: 0%; }
+    50%{ offset-distance: 100%; }
+    100%{ offset-distance: 0%; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    #route-path{ animation: none; }
+    #route-van{ animation: none; offset-distance: 50%; }
+    .eyebrow .pulse{ animation: none; }
+  }
+
+  /* ---------- QUICK BOOKING BAR ---------- */
+  .quickbook{
+    margin-top: 44px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+    display:grid;
+    grid-template-columns: 0.9fr 1fr 1fr 1fr 0.8fr auto;
+    gap: 14px;
+    align-items:end;
+    box-shadow: 0 18px 40px -24px rgba(18,20,26,0.25);
+  }
+  @media (max-width: 1000px){
+    .quickbook{ grid-template-columns: 1fr 1fr 1fr; }
+  }
+  @media (max-width: 640px){
+    .quickbook{ grid-template-columns: 1fr; }
+    .quickbook .btn-primary{ grid-column: 1 / -1; margin-top: 6px; }
+  }
+  .trip-toggle{
+    display:flex;
+    gap: 6px;
+    background: var(--paper-alt);
+    border-radius: 999px;
+    padding: 3px;
+  }
+  .trip-toggle button{
+    flex:1;
+    border:none;
+    background: transparent;
+    padding: 7px 10px;
+    border-radius: 999px;
+    font-family:'Inter', sans-serif;
+    font-size: 0.82rem;
+    font-weight:600;
+    color: var(--ink-soft);
+    cursor:pointer;
+    transition: background .15s ease, color .15s ease;
+  }
+  .trip-toggle button.active{
+    background: var(--ink);
+    color: #fff;
+  }
+  .field{ display:flex; flex-direction:column; gap:6px; }
+  .field label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+  }
+  .field input, .field select{
+    border: none;
+    border-bottom: 2px solid var(--line);
+    padding: 8px 2px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.98rem;
+    background: transparent;
+    color: var(--ink);
+  }
+  .field input:focus, .field select:focus{
+    border-bottom-color: var(--accent);
+    outline: none;
+  }
+  .quickbook .btn-primary{ width:100%; justify-content:center; padding: 13px 22px; }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding: 92px 0; position:relative; }
+  .section-alt{ background: var(--paper-alt); }
+  .kicker{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent-ink);
+    margin-bottom: 12px;
+    display:block;
+  }
+  .section-head{ max-width: 620px; margin-bottom: 54px; }
+  .section-head h2{ font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
+  .section-head p{ margin-top:14px; color: var(--ink-soft); font-size: 1.04rem; line-height:1.6; }
+
+  /* dashed divider motif */
+  .divider{
+    display:flex;
+    align-items:center;
+    gap: 10px;
+    margin: 0 0 54px;
+    color: var(--ink-soft);
+  }
+  .divider .line{
+    flex:1;
+    height:0;
+    border-top: 2px dashed var(--line);
+  }
+  .divider .pin{
+    width:8px;height:8px;border-radius:50%;
+    background: var(--accent);
+    flex-shrink:0;
+  }
+
+  /* ---------- HOW IT WORKS ---------- */
+  .steps{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    position:relative;
+  }
+  @media (max-width: 860px){
+    .steps{ grid-template-columns: 1fr; gap: 44px; }
+  }
+  .step{
+    position:relative;
+    padding: 0 8px;
+    text-align:center;
+  }
+  .step:not(:last-child)::after{
+    content:"";
+    position:absolute;
+    top: 34px;
+    right: -15px;
+    width: 60px;
+    border-top: 2px dashed var(--line);
+    z-index: 0;
+  }
+  @media (max-width: 860px){
+    .step:not(:last-child)::after{ display:none; }
+  }
+  .step-icon{
+    width: 68px;
+    height: 68px;
+    padding: 18px;
+    color: var(--accent);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    margin: 0 auto 18px;
+    display:block;
+  }
+  .step .num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.76rem;
+    color: var(--ink-soft);
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+    display:block;
+  }
+  .step h3{ font-size: 1.18rem; }
+
+  /* ---------- FLEET ---------- */
+  .fleet-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 26px;
+  }
+  @media (max-width: 780px){
+    .fleet-grid{ grid-template-columns: 1fr; }
+  }
+  .fleet-card{
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 28px;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .fleet-card:hover{
+    transform: translateY(-6px);
+    box-shadow: 0 24px 50px -30px rgba(18,20,26,0.35);
+  }
+  .fleet-card .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--navy);
+    background: #EAF1F6;
+    display:inline-block;
+    padding: 5px 10px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+  .van-illustration{
+    width: 100%;
+    height: 128px;
+    margin-bottom: 18px;
+  }
+  .fleet-card h3{ font-size: 1.4rem; margin-bottom: 6px; }
+  .fleet-card .sub{ color: var(--ink-soft); font-size: 0.92rem; margin-bottom: 20px; }
+  .spec-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    border-top: 1px dashed var(--line);
+    padding-top: 18px;
+  }
+  .spec{ display:flex; flex-direction:column; gap:2px; }
+  .spec .k{ font-family:'IBM Plex Mono', monospace; font-size:0.68rem; text-transform:uppercase; color: var(--ink-soft); letter-spacing:.06em; }
+  .spec .v{ font-weight:600; font-size:0.95rem; }
+
+  /* ---------- TRUST ---------- */
+  .trust-grid{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+  }
+  @media (max-width: 900px){ .trust-grid{ grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px){ .trust-grid{ grid-template-columns: 1fr; } }
+  .trust-item{
+    padding: 24px 20px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .trust-item .icon{
+    width: 34px; height:34px;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+  .trust-item h4{ font-family:'Space Grotesk', sans-serif; font-size:1.05rem; margin-bottom:8px; }
+  .trust-item p{ color: var(--ink-soft); font-size: 0.92rem; margin:0; line-height:1.55; }
+
+  /* ---------- BOOKING CTA ---------- */
+  .cta-band{
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 26px;
+    padding: 60px 50px;
+    display:grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 40px;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+  }
+  @media (max-width: 860px){
+    .cta-band{ grid-template-columns: 1fr; padding: 44px 28px; }
+  }
+  .cta-band::before{
+    content:"";
+    position:absolute;
+    right:-60px; top:-60px;
+    width:260px;height:260px;
+    background: var(--accent);
+    border-radius:50%;
+    opacity:.18;
+    filter: blur(10px);
+  }
+  .cta-band h2{ font-size: clamp(1.7rem, 3vw, 2.3rem); position:relative; z-index:2; }
+  .cta-band p{ color: #C7CBD3; margin-top:14px; font-size:1.02rem; line-height:1.6; position:relative; z-index:2; max-width:48ch; }
+  .cta-actions{ position:relative; z-index:2; display:flex; flex-direction:column; gap:12px; }
+  .btn-accent{
+    background: var(--accent);
+    color: #fff;
+    padding: 16px 24px;
+    border-radius: 999px;
+    font-weight:600;
+    text-align:center;
+    text-decoration:none;
+    transition: transform .18s ease, filter .18s ease;
+  }
+  .btn-accent:hover{ transform: translateY(-2px); filter: brightness(1.06); }
+  .btn-outline-light{
+    padding: 16px 24px;
+    border-radius: 999px;
+    font-weight:600;
+    text-align:center;
+    text-decoration:none;
+    border: 1.5px solid #454B57;
+    color: #fff;
+    transition: border-color .18s ease, background .18s ease;
+  }
+  .btn-outline-light:hover{ border-color: #fff; background: rgba(255,255,255,0.06); }
+
+  /* ---------- FOOTER ---------- */
+  footer{ padding: 30px 0 40px; border-top: 1px solid var(--line); }
+  .footer-grid{
+    display:flex;
+    justify-content: space-between;
+    flex-wrap:wrap;
+    gap: 30px;
+  }
+  .footer-brand .logo{ margin-bottom:10px; }
+  .footer-brand p{ color: var(--ink-soft); font-size:0.9rem; max-width:32ch; margin:0; }
+  .footer-cols{ display:flex; gap:60px; flex-wrap:wrap; }
+  .footer-col h5{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color: var(--ink-soft);
+    margin: 0 0 14px;
+  }
+  .footer-col a{
+    display:block;
+    color: var(--ink);
+    text-decoration:none;
+    font-size:0.92rem;
+    margin-bottom:10px;
+  }
+  .footer-col a:hover{ color: var(--accent); }
+  .footer-bottom{
+    margin-top: 46px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--line);
+    display:flex;
+    justify-content: space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    font-size:0.8rem;
+    color: var(--ink-soft);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  /* scroll reveal */
+  .reveal{
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.in-view{ opacity: 1; transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1; transform:none; transition:none; }
+  }
+
+  /* ---- MotionSites dry run: hero motion ---- */
+  .rw{ margin: 16px 0 6px; display:flex; justify-content:center; }
+  .rw-pill{ position:relative; width:100%; aspect-ratio: 344 / 150; border-radius:999px; overflow:hidden;
+    background:#d8d3cf; box-shadow: 0 18px 40px -22px rgba(18,20,26,.45); }
+  .rw-pill video{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    object-fit:cover; object-position:center 62%; }
+  .rw-shade{ position:absolute; inset:0; background: linear-gradient(180deg, rgba(18,20,26,.05), rgba(18,20,26,.28)); }
+  .rw-hair{ position:absolute; inset:0; background:#b9b9b9; }
+  .rw-route{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+  .rw-trail{ fill:none; stroke:#fff; stroke-width:2.6; stroke-linecap:round; stroke-dasharray: 9 9;
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
+  .rw-a{ fill:#12141A; stroke:#fff; stroke-width:2.5; }
+  .rw-b{ fill: var(--accent); stroke:#fff; stroke-width:2.5; }
+  .rw-van{ filter: drop-shadow(0 2px 3px rgba(0,0,0,.3)); }
+  .js-motion .rw-route, .js-motion .route-labels, .js-motion .route-meta{ opacity:0; }
+  .js-motion .headline .w{ display:inline-block; opacity:0; filter:blur(10px); transform:translateY(.22em); }
+  .js-motion header .logo svg{ clip-path: inset(0 100% 0 0); }
+  @media (prefers-reduced-motion: reduce){
+    .js-motion .rw-route, .js-motion .route-labels, .js-motion .route-meta{ opacity:1; }
+    .js-motion .headline .w{ opacity:1; filter:none; transform:none; }
+    .js-motion header .logo svg{ clip-path:none; }
+  }
 </style>
 </head>
 <body>
-<main class="stage" id="stage">
-  <div class="bg" id="bg" aria-hidden="true"><svg id="lines" viewBox="0 0 1440 900" preserveAspectRatio="none"></svg></div>
 
-  <nav class="nav" id="nav" aria-label="Main">
-    <ul>
-      <li><a class="brand" href="https://toursgo.co.za/">Tours<b>Go</b></a></li>
-      <li class="hide-sm"><a href="https://toursgo.co.za/#fleet">Fleet</a></li>
-      <li><a href="https://toursgo.co.za/#trust">Why us</a></li>
-      <li><a href="https://toursgo.co.za/#how">How it works</a></li>
-    </ul>
-    <ul class="right">
-      <li><a href="tel:+27839948687">083 994 8687</a></li>
-      <li><a href="https://wa.me/27615835581">WhatsApp</a></li>
-    </ul>
-  </nav>
+<header>
+  <div class="navbar">
+    <div class="logo" aria-label="ToursGo"><svg version="1.0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400.000000 1368.000000" preserveAspectRatio="xMidYMid meet"> <g transform="translate(0.000000,1368.000000) scale(0.100000,-0.100000)" fill="currentColor" stroke="none">
+<path d="M22105 10823 c-43 -7 -181 -48 -245 -73 -30 -12 -71 -28 -90 -35 -30
+-12 -155 -71 -230 -109 -91 -48 -232 -124 -275 -149 -27 -16 -59 -34 -70 -39
+-11 -5 -36 -19 -57 -31 -110 -67 -172 -104 -196 -118 -34 -19 -137 -89 -267
+-180 -232 -162 -325 -214 -400 -224 -78 -11 -312 -78 -350 -101 -11 -6 -31
+-15 -45 -19 -51 -14 -368 -169 -575 -280 -66 -36 -133 -72 -150 -80 -16 -8
+-37 -19 -45 -25 -8 -5 -62 -35 -120 -66 -58 -31 -139 -76 -180 -99 -41 -23
+-115 -63 -165 -89 -152 -80 -180 -115 -180 -226 0 -97 32 -151 114 -192 90
+-46 150 -34 306 64 28 17 75 44 105 60 30 16 87 47 125 69 39 22 88 49 110 60
+22 12 58 31 80 44 22 12 78 43 125 67 47 25 121 64 165 88 44 24 139 72 210
+107 72 35 138 68 147 73 28 16 248 100 261 100 7 0 37 7 67 15 30 8 80 20 110
+25 57 10 99 25 189 67 64 31 191 113 421 273 43 30 114 77 157 104 43 27 135
+87 205 133 152 101 162 101 163 1 1 -34 7 -133 15 -218 17 -200 8 -680 -14
+-755 -8 -27 -17 -72 -21 -100 -3 -27 -12 -70 -20 -95 -8 -25 -26 -85 -40 -135
+-15 -49 -32 -101 -39 -115 -8 -14 -17 -41 -21 -60 -4 -19 -16 -51 -26 -70 -11
+-19 -19 -40 -19 -47 0 -7 -9 -30 -20 -50 -11 -21 -20 -45 -20 -53 0 -9 -6 -24
+-13 -35 -7 -11 -23 -47 -36 -80 -33 -84 -59 -141 -171 -370 -54 -110 -108
+-222 -120 -250 -13 -27 -39 -86 -60 -130 -21 -44 -47 -102 -59 -130 -12 -27
+-27 -57 -32 -65 -5 -8 -14 -26 -20 -40 -13 -32 -88 -180 -146 -290 -40 -76
+-206 -370 -258 -456 -11 -18 -46 -77 -79 -131 -87 -144 -121 -196 -216 -321
+-47 -63 -92 -124 -100 -136 -8 -12 -27 -35 -42 -51 -14 -17 -64 -76 -110 -131
+-45 -56 -132 -162 -193 -235 -60 -74 -114 -138 -121 -144 -6 -5 -50 -59 -99
+-120 -48 -60 -93 -114 -99 -120 -6 -5 -42 -48 -81 -95 -38 -47 -76 -92 -85
+-101 -8 -9 -40 -44 -70 -79 -212 -246 -370 -409 -605 -628 -115 -107 -250
+-234 -300 -281 -263 -252 -408 -365 -660 -516 -33 -20 -91 -56 -130 -80 -38
+-24 -83 -52 -100 -61 -84 -47 -444 -288 -610 -409 -38 -28 -81 -58 -95 -67
+-14 -10 -47 -33 -75 -53 -207 -148 -380 -260 -601 -390 -520 -306 -673 -381
+-831 -405 -161 -25 -237 -30 -524 -32 -297 -3 -306 -2 -378 21 -149 48 -250
+122 -270 198 -19 73 -31 510 -31 1127 0 629 -9 917 -35 1126 -7 63 -16 151
+-20 195 -3 44 -10 100 -16 125 -5 25 -15 99 -23 165 -17 143 -42 303 -57 365
+-6 25 -17 74 -24 110 -16 85 -51 214 -65 239 -5 11 -10 28 -10 38 0 10 -9 35
+-20 56 -11 20 -20 42 -20 49 0 6 -8 30 -19 52 -10 23 -35 77 -56 121 -51 112
+-163 307 -260 455 -273 415 -451 535 -831 560 -306 20 -1345 3 -1539 -24 -60
+-9 -130 -18 -155 -21 -43 -6 -93 -15 -265 -50 -44 -10 -113 -23 -153 -30 -40
+-8 -77 -17 -82 -20 -5 -3 -42 -12 -82 -19 -69 -13 -138 -29 -268 -61 -30 -8
+-77 -17 -105 -20 -27 -4 -72 -13 -100 -20 -27 -8 -79 -16 -115 -20 -36 -3 -99
+-12 -140 -20 -41 -8 -118 -17 -170 -20 -52 -3 -135 -10 -185 -16 -49 -5 -163
+-14 -253 -19 -213 -12 -355 -54 -527 -154 -11 -6 -42 -24 -70 -40 -175 -103
+-542 -358 -564 -393 -75 -116 -12 -269 131 -317 72 -25 110 -14 218 61 586
+404 627 421 1040 438 85 4 198 13 250 20 52 8 136 17 185 21 50 3 101 11 114
+16 13 4 67 15 120 23 121 17 241 41 307 60 28 8 60 15 70 15 11 0 47 7 79 16
+33 9 89 23 125 30 167 35 219 46 270 59 30 8 80 17 110 20 30 4 82 13 115 20
+141 33 489 50 1065 50 676 0 719 -5 836 -101 99 -81 306 -395 439 -664 14 -30
+30 -62 35 -71 69 -133 162 -481 185 -694 3 -33 13 -94 20 -135 8 -41 17 -106
+20 -145 4 -38 13 -113 21 -165 7 -52 18 -160 24 -240 6 -79 14 -149 18 -155 4
+-5 10 -435 13 -955 7 -897 8 -951 28 -1062 43 -241 155 -392 371 -498 36 -18
+74 -37 84 -42 122 -64 313 -91 601 -84 283 6 556 23 610 38 22 6 67 17 100 24
+162 34 397 152 880 439 212 126 327 200 500 320 44 30 109 76 145 101 36 25
+106 74 155 109 82 59 450 306 535 360 54 34 121 75 210 130 45 28 115 71 156
+98 41 26 76 47 80 47 3 0 22 13 42 28 20 16 68 51 105 78 123 88 171 130 363
+313 55 53 150 141 210 196 60 55 142 131 184 169 41 38 122 117 180 175 97 98
+149 153 270 288 25 27 75 83 112 124 36 41 92 106 123 144 32 39 60 72 64 75
+3 3 28 32 56 65 27 33 55 65 61 70 6 6 48 56 92 112 45 56 99 122 119 146 21
+24 54 63 74 88 20 24 109 132 198 239 279 334 382 480 576 815 240 413 265
+457 396 725 92 187 138 283 179 375 12 28 52 111 87 185 36 74 91 189 123 255
+32 66 67 143 79 170 12 28 28 64 35 80 8 17 35 86 61 155 26 69 53 139 60 155
+86 203 165 510 185 715 6 69 15 168 20 220 14 147 12 365 -5 460 -13 78 -46
+429 -49 525 -1 35 2 40 29 49 17 5 53 17 80 26 159 55 184 58 201 22 5 -9 9
+-930 10 -2045 2 -2219 -2 -2074 57 -2133 108 -107 277 -81 350 54 17 33 18
+122 17 2000 0 1284 -4 1990 -11 2036 -5 39 -14 105 -19 148 -26 226 -177 368
+-395 374 -55 1 -113 0 -130 -3z"/>
+<path d="M13920 10610 c-187 -24 -247 -33 -269 -43 -14 -6 -44 -16 -66 -23
+-73 -22 -130 -45 -145 -59 -8 -7 -27 -16 -42 -20 -15 -4 -32 -13 -39 -21 -6
+-8 -17 -14 -24 -14 -7 0 -18 -7 -25 -15 -6 -8 -35 -30 -63 -49 -56 -36 -190
+-165 -216 -206 -8 -14 -30 -43 -48 -65 -17 -22 -37 -52 -43 -65 -6 -14 -22
+-43 -35 -65 -30 -49 -45 -82 -45 -99 0 -6 -4 -16 -10 -22 -14 -14 -49 -118
+-64 -189 -8 -33 -18 -71 -24 -85 -47 -111 -48 -783 -1 -871 5 -10 16 -46 23
+-81 17 -72 40 -145 66 -203 28 -63 69 -148 83 -170 181 -297 374 -446 722
+-559 164 -53 595 -53 760 0 349 112 547 271 691 553 24 47 44 93 44 101 0 9 6
+25 14 36 8 11 17 42 22 69 4 27 13 65 21 84 10 23 17 109 24 285 5 138 11 265
+14 281 9 59 38 56 -588 56 -318 0 -581 -2 -586 -6 -12 -7 -12 -287 0 -306 9
+-15 423 -15 659 1 172 11 169 15 147 -157 -31 -241 -112 -392 -288 -535 -58
+-46 -212 -128 -243 -128 -9 0 -30 -7 -46 -15 -68 -35 -470 -36 -537 -2 -16 8
+-43 18 -62 22 -39 8 -157 69 -200 102 -60 47 -174 168 -206 218 -47 74 -105
+184 -105 199 0 7 -9 30 -20 51 -11 22 -24 65 -29 95 -5 30 -14 68 -21 85 -6
+16 -16 95 -21 175 -5 80 -12 153 -15 162 -7 22 26 378 36 399 5 8 15 42 24 75
+58 235 221 467 400 571 56 32 147 73 163 73 10 0 27 6 38 14 71 50 458 42 605
+-12 49 -18 76 -31 169 -81 41 -23 207 -193 229 -237 44 -84 70 -143 77 -173
+10 -46 31 -52 193 -56 81 -2 158 -5 172 -7 39 -5 50 41 22 91 -12 21 -22 46
+-22 56 0 10 -8 34 -18 54 -10 20 -29 59 -42 86 -76 163 -221 334 -364 430 -16
+11 -41 28 -55 38 -14 9 -40 24 -58 32 -17 8 -34 19 -37 24 -4 5 -19 12 -35 16
+-16 3 -46 15 -67 26 -21 10 -47 19 -57 19 -10 0 -30 6 -45 14 -16 8 -71 20
+-123 26 -51 7 -119 16 -149 20 -65 10 -144 10 -220 0z"/>
+<path d="M981 10422 c-110 -12 -151 -98 -130 -277 18 -157 15 -419 -6 -530
+-60 -314 136 -529 405 -444 152 47 223 209 185 425 -17 100 -20 217 -5 244 40
+75 222 98 301 37 32 -24 49 -47 66 -92 l23 -59 0 -682 c0 -585 -2 -686 -15
+-710 -8 -16 -15 -36 -15 -45 0 -23 -52 -68 -86 -75 -17 -3 -91 2 -163 11 -258
+33 -343 -8 -370 -181 -47 -290 138 -424 494 -357 133 25 861 25 1016 0 214
+-34 332 -15 416 69 68 69 99 213 68 320 -42 147 -128 181 -367 148 -193 -26
+-246 -3 -262 116 -9 65 -10 1344 -1 1413 14 112 82 161 213 155 162 -6 183
+-42 162 -273 -16 -180 -10 -264 23 -330 67 -132 224 -187 375 -132 173 64 229
+234 178 549 -20 122 -20 198 -1 313 34 208 15 318 -62 366 -46 28 -235 30
+-388 4 -191 -32 -1623 -29 -1770 4 -46 10 -233 19 -284 13z"/>
+<path d="M16410 9820 c-99 -12 -275 -67 -311 -97 -8 -7 -20 -13 -25 -13 -9 0
+-26 -11 -103 -67 -30 -22 -140 -131 -161 -158 -14 -19 -46 -68 -78 -120 -7
+-11 -17 -31 -23 -45 -6 -14 -17 -38 -25 -55 -26 -57 -64 -186 -64 -218 0 -19
+-7 -57 -15 -85 -45 -150 6 -599 83 -748 6 -11 15 -30 21 -44 11 -26 13 -29 70
+-120 92 -146 247 -270 411 -328 151 -54 153 -54 315 -59 234 -7 398 27 530
+109 98 61 127 83 175 130 92 89 198 243 216 314 3 13 15 41 25 61 10 21 19 47
+19 59 0 12 7 38 15 58 41 97 42 639 1 701 -7 11 -16 41 -20 67 -4 26 -11 50
+-16 53 -5 3 -14 23 -20 44 -6 21 -23 60 -38 86 -15 25 -34 59 -42 75 -22 43
+-147 177 -206 221 -197 150 -460 214 -734 179z m266 -311 c43 -6 87 -17 98
+-25 11 -8 27 -14 35 -14 53 0 223 -165 262 -254 5 -12 13 -28 18 -36 14 -23
+41 -109 52 -165 25 -133 29 -168 29 -254 0 -114 -27 -329 -44 -356 -8 -11 -17
+-36 -21 -55 -4 -19 -13 -42 -20 -50 -7 -8 -16 -26 -20 -40 -24 -78 -170 -213
+-276 -254 -245 -95 -524 -30 -675 158 -58 72 -134 223 -134 267 0 13 -7 42
+-14 65 -32 89 -29 395 5 524 17 67 61 183 76 201 7 8 13 19 13 23 0 4 17 30
+39 59 128 173 321 242 577 206z"/>
+<path d="M4404 9780 c-28 -4 -59 -12 -70 -17 -10 -6 -40 -14 -66 -17 -26 -4
+-50 -11 -53 -17 -4 -5 -26 -14 -50 -20 -25 -6 -50 -17 -56 -25 -6 -8 -17 -14
+-23 -14 -60 -1 -293 -236 -343 -345 -7 -16 -17 -37 -22 -45 -18 -28 -51 -106
+-51 -118 0 -7 -9 -38 -20 -69 -40 -114 -55 -358 -35 -556 10 -95 23 -183 30
+-197 7 -14 16 -43 19 -64 4 -22 14 -49 22 -60 8 -11 14 -27 14 -34 0 -14 87
+-168 112 -197 141 -169 319 -280 503 -317 28 -5 73 -16 101 -24 70 -19 391
+-20 460 0 27 8 68 17 91 20 114 16 296 118 413 230 57 54 152 186 165 228 4
+13 13 30 20 38 7 8 16 26 20 40 3 14 13 39 20 55 7 17 16 48 20 70 4 22 14 60
+23 85 25 66 25 567 1 621 -9 20 -20 56 -24 80 -4 24 -13 53 -20 64 -7 11 -16
+35 -19 52 -4 17 -13 37 -21 43 -7 6 -16 22 -19 36 -23 89 -294 364 -360 364
+-5 0 -17 6 -25 13 -35 29 -196 80 -306 98 -62 9 -382 9 -451 -1z m351 -498
+c126 -44 202 -141 245 -312 29 -117 33 -411 7 -490 -8 -25 -18 -61 -21 -80 -7
+-40 -42 -116 -65 -141 -9 -9 -25 -27 -36 -40 -64 -74 -183 -109 -300 -88 -144
+25 -223 102 -299 294 -39 99 -39 473 0 570 46 115 69 153 132 213 36 34 72 62
+81 62 9 1 27 7 41 15 36 20 154 19 215 -3z"/>
+<path d="M9775 9774 c-22 -8 -54 -19 -71 -23 -83 -21 -274 -188 -274 -240 0
+-6 -9 -28 -20 -48 -11 -21 -20 -51 -20 -66 0 -16 -9 -40 -20 -54 -11 -14 -20
+-31 -20 -38 0 -24 -26 -37 -40 -20 -10 12 -11 43 -5 138 16 222 13 265 -21
+293 -36 29 -131 33 -215 8 -71 -21 -219 -21 -293 0 -84 25 -153 23 -203 -4
+-134 -70 -185 -284 -100 -411 38 -57 141 -90 194 -62 57 30 117 29 141 -2 22
+-28 22 -30 22 -536 l0 -509 -29 -32 -30 -33 -48 19 c-197 77 -321 -60 -268
+-297 34 -152 133 -205 323 -171 155 28 660 28 806 0 115 -21 182 -9 263 48
+134 93 147 304 24 393 -65 48 -121 58 -196 34 -94 -29 -179 -29 -199 1 -29 42
+-19 598 13 701 5 17 14 57 19 87 11 65 26 107 61 178 25 51 100 142 116 142 5
+0 16 6 24 14 9 8 51 26 94 40 118 38 145 12 92 -88 -44 -82 -25 -174 52 -247
+143 -137 377 -87 490 104 53 90 52 321 -2 424 -25 46 -92 135 -108 142 -4 1
+-16 11 -25 21 -10 11 -56 38 -102 62 l-85 43 -150 3 c-117 1 -159 -1 -190 -14z"/>
+<path d="M11150 9771 c-30 -10 -68 -22 -85 -26 -16 -3 -37 -12 -45 -20 -8 -7
+-26 -16 -40 -20 -36 -11 -141 -97 -189 -154 -145 -173 -195 -512 -104 -701 45
+-94 154 -220 189 -220 5 0 23 -7 39 -16 40 -22 130 -53 183 -64 23 -5 51 -14
+63 -20 11 -6 48 -16 82 -21 34 -6 80 -16 102 -23 22 -8 69 -17 105 -21 36 -4
+77 -14 92 -21 15 -8 39 -14 54 -14 112 0 226 -140 179 -220 -8 -14 -17 -32
+-21 -40 -20 -53 -197 -100 -321 -86 -118 13 -175 25 -192 40 -10 9 -22 16 -27
+16 -15 0 -94 84 -171 181 -95 120 -114 134 -208 154 -149 31 -270 -8 -296 -96
+-6 -21 -7 -92 -3 -186 4 -102 2 -188 -6 -260 -26 -214 24 -278 213 -271 l103
+3 36 37 c21 20 40 48 43 62 21 102 24 105 66 75 19 -13 36 -26 39 -29 13 -15
+78 -56 119 -75 106 -51 138 -64 176 -70 22 -4 59 -13 83 -21 58 -19 311 -19
+378 0 27 8 67 17 89 21 22 4 51 13 65 20 14 8 51 26 82 40 121 55 286 210 328
+307 6 13 14 30 19 38 77 124 73 468 -6 561 -7 8 -13 22 -13 29 0 18 -146 160
+-165 160 -8 0 -23 9 -32 20 -10 11 -24 20 -33 20 -8 0 -31 8 -50 18 -19 11
+-55 22 -79 26 -24 4 -56 13 -72 21 -15 8 -38 15 -51 15 -13 0 -61 8 -108 19
+-124 29 -283 61 -302 61 -56 0 -179 52 -205 87 -53 69 -24 167 62 217 39 23
+54 26 146 26 148 0 199 -26 339 -169 144 -147 159 -156 286 -156 181 0 214 50
+214 321 -1 87 4 194 10 236 23 162 -16 203 -190 203 -143 0 -193 -31 -210
+-130 -3 -16 -12 -31 -20 -33 -14 -2 -26 5 -88 54 -15 12 -38 25 -52 29 -14 4
+-32 13 -40 20 -69 58 -438 88 -560 46z"/>
+<path d="M6535 9734 c-139 -34 -301 -36 -378 -5 -85 34 -252 5 -307 -54 -83
+-88 -84 -314 -1 -389 29 -26 109 -44 155 -34 52 11 102 -6 120 -41 12 -22 15
+-129 18 -587 3 -491 5 -564 20 -599 9 -22 19 -52 22 -67 18 -80 150 -211 266
+-265 127 -59 395 -87 487 -52 15 6 50 15 78 20 45 8 117 36 155 60 8 5 26 14
+39 19 52 23 198 160 213 202 5 13 15 18 30 16 22 -3 23 -6 20 -98 -5 -157 58
+-214 190 -174 87 26 301 26 408 0 134 -33 252 22 283 133 21 75 20 212 -2 264
+-33 77 -128 107 -226 73 -36 -13 -43 -13 -69 2 -55 32 -56 48 -55 792 0 371
+-2 691 -6 711 -15 81 -126 106 -275 63 -75 -22 -245 -22 -330 -1 -224 57 -358
+-11 -375 -188 -21 -232 46 -320 211 -277 77 20 105 10 134 -49 27 -56 31 -619
+5 -705 -8 -27 -15 -58 -15 -68 0 -49 -110 -216 -142 -216 -5 0 -22 -10 -38
+-22 -48 -35 -243 -33 -293 3 -119 84 -127 138 -127 869 0 444 -3 591 -13 609
+-30 60 -102 79 -202 55z"/>
+</g></svg></div>
+    <nav class="links">
+      <a href="#fleet">Fleet</a>
+      <a href="#trust">Why us</a>
+      <a href="#how">How it works</a>
+      <a href="#booking-form" onclick="return scrollToBooking(event);">Book</a>
+    </nav>
+    <a href="#booking-form" onclick="return scrollToBooking(event);" class="nav-cta">Book a trip</a>
+  </div>
+</header>
 
-  <div class="hero">
-    <h1>
-      <span class="sr">ToursGo: private point-to-point shuttles in Johannesburg</span>
-      <span class="row" id="row" aria-hidden="true">
-        <span class="part">TOURS</span>
-        <button class="pill" id="pill" type="button" aria-label="Replay intro" tabindex="-1">
-          <video id="vid" muted playsinline loop preload="auto"
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1 class="headline">Point A to point B. <em>That's the whole trip.</em></h1>
+      <p class="hero-sub">ToursGo runs two private 7-seater shuttles for point-to-point travel — no shared rides, no fixed routes, no stops that aren't yours. You name the pickup and drop-off, we handle the rest.</p>
+      <div class="hero-ctas">
+        <a href="#booking-form" onclick="return scrollToBooking(event);" class="btn-primary">Book your trip →</a>
+        <a href="#how" class="btn-ghost">How it works</a>
+      </div>
+    </div>
+
+    <div class="route-box">
+      <div class="route-labels">
+        <div class="pin-label">FROM<b>Your pickup</b></div>
+        <div class="pin-label" style="text-align:right;">TO<b>Any destination</b></div>
+      </div>
+      <div class="route-svg-wrap rw" id="rw">
+        <div class="rw-pill" id="rwPill">
+          <video id="rwVid" muted playsinline loop preload="auto" aria-hidden="true"
             src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260815_032550_0386fe58-a20f-497e-bb07-d1266749cc01.mp4"></video>
-          <span class="hair" id="hair"></span>
-          <span class="pin a">A</span>
-          <span class="pin b">B</span>
-        </button>
-        <span class="part go">GO</span>
-      </span>
-    </h1>
-    <p class="meta" id="meta">Private <i>·</i> Never shared <i>·</i> Fixed price upfront</p>
+          <span class="rw-shade"></span>
+          <span class="rw-hair" id="rwHair"></span>
+          <svg class="rw-route" viewBox="0 0 344 150" aria-hidden="true">
+            <path class="rw-trail" id="rwTrail" d="M34,96 C 92,46 160,146 222,74 C 262,30 296,52 312,82"></path>
+            <circle class="rw-a" cx="34" cy="96" r="6.5"></circle>
+            <circle class="rw-b" cx="312" cy="82" r="6.5"></circle>
+            <g id="rwVan" class="rw-van">
+              <circle r="13" fill="#fff" stroke="#12141A" stroke-width="2"></circle>
+              <g transform="scale(1.3)"><path d="M-6.5 2.5v-5.2c0-.9.7-1.6 1.6-1.6h6.6l3 3.3h1.3c.6 0 1 .4 1 1v2.5" fill="none" stroke="#12141A" stroke-width="1.6" stroke-linejoin="round"></path>
+              <circle cx="-3.4" cy="3.2" r="1.5" fill="#12141A"></circle>
+              <circle cx="3.6" cy="3.2" r="1.5" fill="#12141A"></circle></g>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="route-meta">
+        <span>PRIVATE · PRE-BOOKED</span>
+        <span><strong>2</strong> vehicles available</span>
+      </div>
+    </div>
   </div>
 
-  <footer class="foot" id="foot">
-    <p>Point A to point B, and nobody else on board. Two air-conditioned 7-seaters for trips across Johannesburg and beyond. You name the pickup and drop-off; we quote the fare before you travel.</p>
-    <span class="rule" id="rule" aria-hidden="true"></span>
-    <div class="actions">
-      <a class="call" href="tel:+27765811531"><span class="lbl">Or call </span><span>076 581 1531</span></a>
-      <a class="btn" href="https://wa.me/27615835581">Book on WhatsApp
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
-      </a>
+  <div class="wrap">
+    <form class="quickbook" id="booking-form" onsubmit="return handleBooking(event);">
+      <div class="field">
+        <label for="trip-type">Trip</label>
+        <div class="trip-toggle" role="group" aria-label="Trip type">
+          <button type="button" class="active" data-trip="One-way" onclick="setTripType(this)">One-way</button>
+          <button type="button" data-trip="Return" onclick="setTripType(this)">Return</button>
+        </div>
+        <input type="hidden" id="trip-type" value="One-way">
+      </div>
+      <div class="field">
+        <label for="from">Pickup</label>
+        <input id="from" type="text" placeholder="e.g. Fleurhof" required>
+      </div>
+      <div class="field">
+        <label for="to">Drop-off</label>
+        <input id="to" type="text" placeholder="e.g. OR Tambo Airport" required>
+      </div>
+      <div class="field">
+        <label for="date">Depart Date</label>
+        <input id="date" type="date" required>
+      </div>
+      <div class="field" id="return-date-field" style="display:none;">
+        <label for="return-date">Return Date</label>
+        <input id="return-date" type="date">
+      </div>
+      <div class="field">
+        <label for="pax">Passengers</label>
+        <input id="pax" type="number" min="1" max="12" value="1" placeholder="e.g. 4" oninput="updatePaxNote()">
+        <span id="pax-note" class="mono" style="font-size:0.72rem; color: var(--ink-soft); min-height:14px;"></span>
+      </div>
+      <button type="submit" class="btn-primary">Book</button>
+    </form>
+    <p id="pax-overflow" class="mono" style="display:none; margin: 10px 0 0; font-size:0.85rem; color: var(--accent-ink);">
+      That's more than our 2 vehicles can seat (12 max, excluding drivers). <a href="https://wa.me/27615835581" style="color:var(--accent-ink); text-decoration:underline;">Message us on WhatsApp</a> to talk through options.
+    </p>
+  </div>
+</section>
+
+<section id="fleet" class="section-alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">The fleet</span>
+      <h2>Two vehicles. Always private.</h2>
+      <p>Every trip gets a full 7-seater to itself — never shared with another booking.</p>
     </div>
-  </footer>
-</main>
+    <div class="fleet-grid">
+      <div class="fleet-card reveal">
+        <span class="tag">Shuttle 01</span>
+        <svg class="van-illustration" viewBox="0 0 200 90" fill="none">
+          <rect x="14" y="28" width="150" height="42" rx="10" fill="#F1F0EA" stroke="#12141A" stroke-width="2"/>
+          <rect x="120" y="14" width="44" height="34" rx="8" fill="#F1F0EA" stroke="#12141A" stroke-width="2"/>
+          <circle cx="46" cy="72" r="11" fill="#12141A"/>
+          <circle cx="140" cy="72" r="11" fill="#12141A"/>
+          <circle cx="46" cy="72" r="4" fill="#FAF9F6"/>
+          <circle cx="140" cy="72" r="4" fill="#FAF9F6"/>
+          <line x1="70" y1="30" x2="70" y2="66" stroke="#12141A" stroke-width="1.5"/>
+          <line x1="94" y1="30" x2="94" y2="66" stroke="#12141A" stroke-width="1.5"/>
+        </svg>
+        <h3>Suzuki Ertiga 7-Seater</h3>
+        <div class="sub">2026 model · Air-conditioned</div>
+        <div class="spec-grid">
+          <div class="spec"><span class="k">Seats</span><span class="v">7 incl. driver</span></div>
+          <div class="spec"><span class="k">Luggage</span><span class="v">Boot + trailer</span></div>
+          <div class="spec"><span class="k">Best for</span><span class="v">Long Distance & City Trips</span></div>
+          <div class="spec"><span class="k">Status</span><span class="v">Available</span></div>
+        </div>
+      </div>
+
+      <div class="fleet-card reveal">
+        <span class="tag">Shuttle 02</span>
+        <svg class="van-illustration" viewBox="0 0 200 90" fill="none">
+          <rect x="14" y="28" width="150" height="42" rx="10" fill="#F1F0EA" stroke="#12141A" stroke-width="2"/>
+          <rect x="120" y="14" width="44" height="34" rx="8" fill="#F1F0EA" stroke="#12141A" stroke-width="2"/>
+          <circle cx="46" cy="72" r="11" fill="#12141A"/>
+          <circle cx="140" cy="72" r="11" fill="#12141A"/>
+          <circle cx="46" cy="72" r="4" fill="#FAF9F6"/>
+          <circle cx="140" cy="72" r="4" fill="#FAF9F6"/>
+          <line x1="70" y1="30" x2="70" y2="66" stroke="#12141A" stroke-width="1.5"/>
+          <line x1="94" y1="30" x2="94" y2="66" stroke="#12141A" stroke-width="1.5"/>
+        </svg>
+        <h3>Toyota Rumion 7-Seater</h3>
+        <div class="sub">2026 model · Air-conditioned</div>
+        <div class="spec-grid">
+          <div class="spec"><span class="k">Seats</span><span class="v">7 incl. driver</span></div>
+          <div class="spec"><span class="k">Luggage</span><span class="v">Boot + trailer</span></div>
+          <div class="spec"><span class="k">Best for</span><span class="v">Long Distance & City Trips</span></div>
+          <div class="spec"><span class="k">Status</span><span class="v">Available</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="trust">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Why ToursGo</span>
+      <h2>Built around one trip: yours.</h2>
+    </div>
+    <div class="trust-grid">
+      <div class="trust-item reveal">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="8" rx="2"/><path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><circle cx="7.5" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/></svg>
+        <h4>Always private</h4>
+        <p>Your booking never shares a seat with anyone else's trip.</p>
+      </div>
+      <div class="trust-item reveal">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/><path d="M8 6l4-4 4 4M8 18l4 4 4-4"/></svg>
+        <h4>Any destination</h4>
+        <p>No fixed routes or schedules — you set the pickup and the drop-off.</p>
+      </div>
+      <div class="trust-item reveal">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        <h4>Fixed price upfront</h4>
+        <p>You know the fare before you travel — no meter, no surprises.</p>
+      </div>
+      <div class="trust-item reveal">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+        <h4>Vetted drivers</h4>
+        <p>Licensed, experienced drivers who know the road ahead.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="how" class="section-alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">The process</span>
+      <h2>Three steps. No detours.</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v12H7l-3 3V4z"/></svg>
+        <span class="num">01</span>
+        <h3>Share your route</h3>
+      </div>
+      <div class="step reveal">
+        <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="8" rx="2"/><path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><circle cx="7.5" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/></svg>
+        <span class="num">02</span>
+        <h3>Vehicle locked in</h3>
+      </div>
+      <div class="step reveal">
+        <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8 2 5 5 5 9c0 5.5 7 13 7 13s7-7.5 7-13c0-4-3-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        <span class="num">03</span>
+        <h3>Driver meets you</h3>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="book" style="padding-bottom: 40px;">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <div>
+        <h2>Tell us where. We'll bring the vehicle.</h2>
+        <p>Send your pickup, drop-off and date on WhatsApp and we'll confirm your fare and vehicle within minutes.</p>
+      </div>
+      <div class="cta-actions" style="position:relative;">
+        <a href="#booking-form" onclick="return scrollToBooking(event);" class="btn-accent">Book via WhatsApp</a>
+        <button type="button" onclick="toggleCallMenu(event)" class="btn-outline-light" style="font:inherit; cursor:pointer;">Call to book</button>
+        <div id="call-menu" style="display:none; position:absolute; bottom: calc(100% + 8px); left:0; right:0; background:#fff; border-radius:14px; padding:8px; box-shadow: 0 20px 50px -20px rgba(0,0,0,0.5); z-index:10;">
+          <a href="tel:+27839948687" style="display:block; padding:12px 14px; border-radius:10px; color:var(--ink); text-decoration:none; font-weight:600;">📞 083 994 8687</a>
+          <a href="tel:+27765811531" style="display:block; padding:12px 14px; border-radius:10px; color:var(--ink); text-decoration:none; font-weight:600;">📞 076 581 1531</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo" aria-label="ToursGo"><svg version="1.0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400.000000 1368.000000" preserveAspectRatio="xMidYMid meet"> <g transform="translate(0.000000,1368.000000) scale(0.100000,-0.100000)" fill="currentColor" stroke="none">
+<path d="M22105 10823 c-43 -7 -181 -48 -245 -73 -30 -12 -71 -28 -90 -35 -30
+-12 -155 -71 -230 -109 -91 -48 -232 -124 -275 -149 -27 -16 -59 -34 -70 -39
+-11 -5 -36 -19 -57 -31 -110 -67 -172 -104 -196 -118 -34 -19 -137 -89 -267
+-180 -232 -162 -325 -214 -400 -224 -78 -11 -312 -78 -350 -101 -11 -6 -31
+-15 -45 -19 -51 -14 -368 -169 -575 -280 -66 -36 -133 -72 -150 -80 -16 -8
+-37 -19 -45 -25 -8 -5 -62 -35 -120 -66 -58 -31 -139 -76 -180 -99 -41 -23
+-115 -63 -165 -89 -152 -80 -180 -115 -180 -226 0 -97 32 -151 114 -192 90
+-46 150 -34 306 64 28 17 75 44 105 60 30 16 87 47 125 69 39 22 88 49 110 60
+22 12 58 31 80 44 22 12 78 43 125 67 47 25 121 64 165 88 44 24 139 72 210
+107 72 35 138 68 147 73 28 16 248 100 261 100 7 0 37 7 67 15 30 8 80 20 110
+25 57 10 99 25 189 67 64 31 191 113 421 273 43 30 114 77 157 104 43 27 135
+87 205 133 152 101 162 101 163 1 1 -34 7 -133 15 -218 17 -200 8 -680 -14
+-755 -8 -27 -17 -72 -21 -100 -3 -27 -12 -70 -20 -95 -8 -25 -26 -85 -40 -135
+-15 -49 -32 -101 -39 -115 -8 -14 -17 -41 -21 -60 -4 -19 -16 -51 -26 -70 -11
+-19 -19 -40 -19 -47 0 -7 -9 -30 -20 -50 -11 -21 -20 -45 -20 -53 0 -9 -6 -24
+-13 -35 -7 -11 -23 -47 -36 -80 -33 -84 -59 -141 -171 -370 -54 -110 -108
+-222 -120 -250 -13 -27 -39 -86 -60 -130 -21 -44 -47 -102 -59 -130 -12 -27
+-27 -57 -32 -65 -5 -8 -14 -26 -20 -40 -13 -32 -88 -180 -146 -290 -40 -76
+-206 -370 -258 -456 -11 -18 -46 -77 -79 -131 -87 -144 -121 -196 -216 -321
+-47 -63 -92 -124 -100 -136 -8 -12 -27 -35 -42 -51 -14 -17 -64 -76 -110 -131
+-45 -56 -132 -162 -193 -235 -60 -74 -114 -138 -121 -144 -6 -5 -50 -59 -99
+-120 -48 -60 -93 -114 -99 -120 -6 -5 -42 -48 -81 -95 -38 -47 -76 -92 -85
+-101 -8 -9 -40 -44 -70 -79 -212 -246 -370 -409 -605 -628 -115 -107 -250
+-234 -300 -281 -263 -252 -408 -365 -660 -516 -33 -20 -91 -56 -130 -80 -38
+-24 -83 -52 -100 -61 -84 -47 -444 -288 -610 -409 -38 -28 -81 -58 -95 -67
+-14 -10 -47 -33 -75 -53 -207 -148 -380 -260 -601 -390 -520 -306 -673 -381
+-831 -405 -161 -25 -237 -30 -524 -32 -297 -3 -306 -2 -378 21 -149 48 -250
+122 -270 198 -19 73 -31 510 -31 1127 0 629 -9 917 -35 1126 -7 63 -16 151
+-20 195 -3 44 -10 100 -16 125 -5 25 -15 99 -23 165 -17 143 -42 303 -57 365
+-6 25 -17 74 -24 110 -16 85 -51 214 -65 239 -5 11 -10 28 -10 38 0 10 -9 35
+-20 56 -11 20 -20 42 -20 49 0 6 -8 30 -19 52 -10 23 -35 77 -56 121 -51 112
+-163 307 -260 455 -273 415 -451 535 -831 560 -306 20 -1345 3 -1539 -24 -60
+-9 -130 -18 -155 -21 -43 -6 -93 -15 -265 -50 -44 -10 -113 -23 -153 -30 -40
+-8 -77 -17 -82 -20 -5 -3 -42 -12 -82 -19 -69 -13 -138 -29 -268 -61 -30 -8
+-77 -17 -105 -20 -27 -4 -72 -13 -100 -20 -27 -8 -79 -16 -115 -20 -36 -3 -99
+-12 -140 -20 -41 -8 -118 -17 -170 -20 -52 -3 -135 -10 -185 -16 -49 -5 -163
+-14 -253 -19 -213 -12 -355 -54 -527 -154 -11 -6 -42 -24 -70 -40 -175 -103
+-542 -358 -564 -393 -75 -116 -12 -269 131 -317 72 -25 110 -14 218 61 586
+404 627 421 1040 438 85 4 198 13 250 20 52 8 136 17 185 21 50 3 101 11 114
+16 13 4 67 15 120 23 121 17 241 41 307 60 28 8 60 15 70 15 11 0 47 7 79 16
+33 9 89 23 125 30 167 35 219 46 270 59 30 8 80 17 110 20 30 4 82 13 115 20
+141 33 489 50 1065 50 676 0 719 -5 836 -101 99 -81 306 -395 439 -664 14 -30
+30 -62 35 -71 69 -133 162 -481 185 -694 3 -33 13 -94 20 -135 8 -41 17 -106
+20 -145 4 -38 13 -113 21 -165 7 -52 18 -160 24 -240 6 -79 14 -149 18 -155 4
+-5 10 -435 13 -955 7 -897 8 -951 28 -1062 43 -241 155 -392 371 -498 36 -18
+74 -37 84 -42 122 -64 313 -91 601 -84 283 6 556 23 610 38 22 6 67 17 100 24
+162 34 397 152 880 439 212 126 327 200 500 320 44 30 109 76 145 101 36 25
+106 74 155 109 82 59 450 306 535 360 54 34 121 75 210 130 45 28 115 71 156
+98 41 26 76 47 80 47 3 0 22 13 42 28 20 16 68 51 105 78 123 88 171 130 363
+313 55 53 150 141 210 196 60 55 142 131 184 169 41 38 122 117 180 175 97 98
+149 153 270 288 25 27 75 83 112 124 36 41 92 106 123 144 32 39 60 72 64 75
+3 3 28 32 56 65 27 33 55 65 61 70 6 6 48 56 92 112 45 56 99 122 119 146 21
+24 54 63 74 88 20 24 109 132 198 239 279 334 382 480 576 815 240 413 265
+457 396 725 92 187 138 283 179 375 12 28 52 111 87 185 36 74 91 189 123 255
+32 66 67 143 79 170 12 28 28 64 35 80 8 17 35 86 61 155 26 69 53 139 60 155
+86 203 165 510 185 715 6 69 15 168 20 220 14 147 12 365 -5 460 -13 78 -46
+429 -49 525 -1 35 2 40 29 49 17 5 53 17 80 26 159 55 184 58 201 22 5 -9 9
+-930 10 -2045 2 -2219 -2 -2074 57 -2133 108 -107 277 -81 350 54 17 33 18
+122 17 2000 0 1284 -4 1990 -11 2036 -5 39 -14 105 -19 148 -26 226 -177 368
+-395 374 -55 1 -113 0 -130 -3z"/>
+<path d="M13920 10610 c-187 -24 -247 -33 -269 -43 -14 -6 -44 -16 -66 -23
+-73 -22 -130 -45 -145 -59 -8 -7 -27 -16 -42 -20 -15 -4 -32 -13 -39 -21 -6
+-8 -17 -14 -24 -14 -7 0 -18 -7 -25 -15 -6 -8 -35 -30 -63 -49 -56 -36 -190
+-165 -216 -206 -8 -14 -30 -43 -48 -65 -17 -22 -37 -52 -43 -65 -6 -14 -22
+-43 -35 -65 -30 -49 -45 -82 -45 -99 0 -6 -4 -16 -10 -22 -14 -14 -49 -118
+-64 -189 -8 -33 -18 -71 -24 -85 -47 -111 -48 -783 -1 -871 5 -10 16 -46 23
+-81 17 -72 40 -145 66 -203 28 -63 69 -148 83 -170 181 -297 374 -446 722
+-559 164 -53 595 -53 760 0 349 112 547 271 691 553 24 47 44 93 44 101 0 9 6
+25 14 36 8 11 17 42 22 69 4 27 13 65 21 84 10 23 17 109 24 285 5 138 11 265
+14 281 9 59 38 56 -588 56 -318 0 -581 -2 -586 -6 -12 -7 -12 -287 0 -306 9
+-15 423 -15 659 1 172 11 169 15 147 -157 -31 -241 -112 -392 -288 -535 -58
+-46 -212 -128 -243 -128 -9 0 -30 -7 -46 -15 -68 -35 -470 -36 -537 -2 -16 8
+-43 18 -62 22 -39 8 -157 69 -200 102 -60 47 -174 168 -206 218 -47 74 -105
+184 -105 199 0 7 -9 30 -20 51 -11 22 -24 65 -29 95 -5 30 -14 68 -21 85 -6
+16 -16 95 -21 175 -5 80 -12 153 -15 162 -7 22 26 378 36 399 5 8 15 42 24 75
+58 235 221 467 400 571 56 32 147 73 163 73 10 0 27 6 38 14 71 50 458 42 605
+-12 49 -18 76 -31 169 -81 41 -23 207 -193 229 -237 44 -84 70 -143 77 -173
+10 -46 31 -52 193 -56 81 -2 158 -5 172 -7 39 -5 50 41 22 91 -12 21 -22 46
+-22 56 0 10 -8 34 -18 54 -10 20 -29 59 -42 86 -76 163 -221 334 -364 430 -16
+11 -41 28 -55 38 -14 9 -40 24 -58 32 -17 8 -34 19 -37 24 -4 5 -19 12 -35 16
+-16 3 -46 15 -67 26 -21 10 -47 19 -57 19 -10 0 -30 6 -45 14 -16 8 -71 20
+-123 26 -51 7 -119 16 -149 20 -65 10 -144 10 -220 0z"/>
+<path d="M981 10422 c-110 -12 -151 -98 -130 -277 18 -157 15 -419 -6 -530
+-60 -314 136 -529 405 -444 152 47 223 209 185 425 -17 100 -20 217 -5 244 40
+75 222 98 301 37 32 -24 49 -47 66 -92 l23 -59 0 -682 c0 -585 -2 -686 -15
+-710 -8 -16 -15 -36 -15 -45 0 -23 -52 -68 -86 -75 -17 -3 -91 2 -163 11 -258
+33 -343 -8 -370 -181 -47 -290 138 -424 494 -357 133 25 861 25 1016 0 214
+-34 332 -15 416 69 68 69 99 213 68 320 -42 147 -128 181 -367 148 -193 -26
+-246 -3 -262 116 -9 65 -10 1344 -1 1413 14 112 82 161 213 155 162 -6 183
+-42 162 -273 -16 -180 -10 -264 23 -330 67 -132 224 -187 375 -132 173 64 229
+234 178 549 -20 122 -20 198 -1 313 34 208 15 318 -62 366 -46 28 -235 30
+-388 4 -191 -32 -1623 -29 -1770 4 -46 10 -233 19 -284 13z"/>
+<path d="M16410 9820 c-99 -12 -275 -67 -311 -97 -8 -7 -20 -13 -25 -13 -9 0
+-26 -11 -103 -67 -30 -22 -140 -131 -161 -158 -14 -19 -46 -68 -78 -120 -7
+-11 -17 -31 -23 -45 -6 -14 -17 -38 -25 -55 -26 -57 -64 -186 -64 -218 0 -19
+-7 -57 -15 -85 -45 -150 6 -599 83 -748 6 -11 15 -30 21 -44 11 -26 13 -29 70
+-120 92 -146 247 -270 411 -328 151 -54 153 -54 315 -59 234 -7 398 27 530
+109 98 61 127 83 175 130 92 89 198 243 216 314 3 13 15 41 25 61 10 21 19 47
+19 59 0 12 7 38 15 58 41 97 42 639 1 701 -7 11 -16 41 -20 67 -4 26 -11 50
+-16 53 -5 3 -14 23 -20 44 -6 21 -23 60 -38 86 -15 25 -34 59 -42 75 -22 43
+-147 177 -206 221 -197 150 -460 214 -734 179z m266 -311 c43 -6 87 -17 98
+-25 11 -8 27 -14 35 -14 53 0 223 -165 262 -254 5 -12 13 -28 18 -36 14 -23
+41 -109 52 -165 25 -133 29 -168 29 -254 0 -114 -27 -329 -44 -356 -8 -11 -17
+-36 -21 -55 -4 -19 -13 -42 -20 -50 -7 -8 -16 -26 -20 -40 -24 -78 -170 -213
+-276 -254 -245 -95 -524 -30 -675 158 -58 72 -134 223 -134 267 0 13 -7 42
+-14 65 -32 89 -29 395 5 524 17 67 61 183 76 201 7 8 13 19 13 23 0 4 17 30
+39 59 128 173 321 242 577 206z"/>
+<path d="M4404 9780 c-28 -4 -59 -12 -70 -17 -10 -6 -40 -14 -66 -17 -26 -4
+-50 -11 -53 -17 -4 -5 -26 -14 -50 -20 -25 -6 -50 -17 -56 -25 -6 -8 -17 -14
+-23 -14 -60 -1 -293 -236 -343 -345 -7 -16 -17 -37 -22 -45 -18 -28 -51 -106
+-51 -118 0 -7 -9 -38 -20 -69 -40 -114 -55 -358 -35 -556 10 -95 23 -183 30
+-197 7 -14 16 -43 19 -64 4 -22 14 -49 22 -60 8 -11 14 -27 14 -34 0 -14 87
+-168 112 -197 141 -169 319 -280 503 -317 28 -5 73 -16 101 -24 70 -19 391
+-20 460 0 27 8 68 17 91 20 114 16 296 118 413 230 57 54 152 186 165 228 4
+13 13 30 20 38 7 8 16 26 20 40 3 14 13 39 20 55 7 17 16 48 20 70 4 22 14 60
+23 85 25 66 25 567 1 621 -9 20 -20 56 -24 80 -4 24 -13 53 -20 64 -7 11 -16
+35 -19 52 -4 17 -13 37 -21 43 -7 6 -16 22 -19 36 -23 89 -294 364 -360 364
+-5 0 -17 6 -25 13 -35 29 -196 80 -306 98 -62 9 -382 9 -451 -1z m351 -498
+c126 -44 202 -141 245 -312 29 -117 33 -411 7 -490 -8 -25 -18 -61 -21 -80 -7
+-40 -42 -116 -65 -141 -9 -9 -25 -27 -36 -40 -64 -74 -183 -109 -300 -88 -144
+25 -223 102 -299 294 -39 99 -39 473 0 570 46 115 69 153 132 213 36 34 72 62
+81 62 9 1 27 7 41 15 36 20 154 19 215 -3z"/>
+<path d="M9775 9774 c-22 -8 -54 -19 -71 -23 -83 -21 -274 -188 -274 -240 0
+-6 -9 -28 -20 -48 -11 -21 -20 -51 -20 -66 0 -16 -9 -40 -20 -54 -11 -14 -20
+-31 -20 -38 0 -24 -26 -37 -40 -20 -10 12 -11 43 -5 138 16 222 13 265 -21
+293 -36 29 -131 33 -215 8 -71 -21 -219 -21 -293 0 -84 25 -153 23 -203 -4
+-134 -70 -185 -284 -100 -411 38 -57 141 -90 194 -62 57 30 117 29 141 -2 22
+-28 22 -30 22 -536 l0 -509 -29 -32 -30 -33 -48 19 c-197 77 -321 -60 -268
+-297 34 -152 133 -205 323 -171 155 28 660 28 806 0 115 -21 182 -9 263 48
+134 93 147 304 24 393 -65 48 -121 58 -196 34 -94 -29 -179 -29 -199 1 -29 42
+-19 598 13 701 5 17 14 57 19 87 11 65 26 107 61 178 25 51 100 142 116 142 5
+0 16 6 24 14 9 8 51 26 94 40 118 38 145 12 92 -88 -44 -82 -25 -174 52 -247
+143 -137 377 -87 490 104 53 90 52 321 -2 424 -25 46 -92 135 -108 142 -4 1
+-16 11 -25 21 -10 11 -56 38 -102 62 l-85 43 -150 3 c-117 1 -159 -1 -190 -14z"/>
+<path d="M11150 9771 c-30 -10 -68 -22 -85 -26 -16 -3 -37 -12 -45 -20 -8 -7
+-26 -16 -40 -20 -36 -11 -141 -97 -189 -154 -145 -173 -195 -512 -104 -701 45
+-94 154 -220 189 -220 5 0 23 -7 39 -16 40 -22 130 -53 183 -64 23 -5 51 -14
+63 -20 11 -6 48 -16 82 -21 34 -6 80 -16 102 -23 22 -8 69 -17 105 -21 36 -4
+77 -14 92 -21 15 -8 39 -14 54 -14 112 0 226 -140 179 -220 -8 -14 -17 -32
+-21 -40 -20 -53 -197 -100 -321 -86 -118 13 -175 25 -192 40 -10 9 -22 16 -27
+16 -15 0 -94 84 -171 181 -95 120 -114 134 -208 154 -149 31 -270 -8 -296 -96
+-6 -21 -7 -92 -3 -186 4 -102 2 -188 -6 -260 -26 -214 24 -278 213 -271 l103
+3 36 37 c21 20 40 48 43 62 21 102 24 105 66 75 19 -13 36 -26 39 -29 13 -15
+78 -56 119 -75 106 -51 138 -64 176 -70 22 -4 59 -13 83 -21 58 -19 311 -19
+378 0 27 8 67 17 89 21 22 4 51 13 65 20 14 8 51 26 82 40 121 55 286 210 328
+307 6 13 14 30 19 38 77 124 73 468 -6 561 -7 8 -13 22 -13 29 0 18 -146 160
+-165 160 -8 0 -23 9 -32 20 -10 11 -24 20 -33 20 -8 0 -31 8 -50 18 -19 11
+-55 22 -79 26 -24 4 -56 13 -72 21 -15 8 -38 15 -51 15 -13 0 -61 8 -108 19
+-124 29 -283 61 -302 61 -56 0 -179 52 -205 87 -53 69 -24 167 62 217 39 23
+54 26 146 26 148 0 199 -26 339 -169 144 -147 159 -156 286 -156 181 0 214 50
+214 321 -1 87 4 194 10 236 23 162 -16 203 -190 203 -143 0 -193 -31 -210
+-130 -3 -16 -12 -31 -20 -33 -14 -2 -26 5 -88 54 -15 12 -38 25 -52 29 -14 4
+-32 13 -40 20 -69 58 -438 88 -560 46z"/>
+<path d="M6535 9734 c-139 -34 -301 -36 -378 -5 -85 34 -252 5 -307 -54 -83
+-88 -84 -314 -1 -389 29 -26 109 -44 155 -34 52 11 102 -6 120 -41 12 -22 15
+-129 18 -587 3 -491 5 -564 20 -599 9 -22 19 -52 22 -67 18 -80 150 -211 266
+-265 127 -59 395 -87 487 -52 15 6 50 15 78 20 45 8 117 36 155 60 8 5 26 14
+39 19 52 23 198 160 213 202 5 13 15 18 30 16 22 -3 23 -6 20 -98 -5 -157 58
+-214 190 -174 87 26 301 26 408 0 134 -33 252 22 283 133 21 75 20 212 -2 264
+-33 77 -128 107 -226 73 -36 -13 -43 -13 -69 2 -55 32 -56 48 -55 792 0 371
+-2 691 -6 711 -15 81 -126 106 -275 63 -75 -22 -245 -22 -330 -1 -224 57 -358
+-11 -375 -188 -21 -232 46 -320 211 -277 77 20 105 10 134 -49 27 -56 31 -619
+5 -705 -8 -27 -15 -58 -15 -68 0 -49 -110 -216 -142 -216 -5 0 -22 -10 -38
+-22 -48 -35 -243 -33 -293 3 -119 84 -127 138 -127 869 0 444 -3 591 -13 609
+-30 60 -102 79 -202 55z"/>
+</g></svg></div>
+        <p>Private point-to-point shuttle trips across Johannesburg, run on two 7-seater vehicles.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h5>Site</h5>
+          <a href="#fleet">Fleet</a>
+          <a href="#trust">Why us</a>
+          <a href="#how">How it works</a>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <a href="https://wa.me/27615835581">WhatsApp</a>
+          <a href="tel:+27839948687">083 994 8687</a>
+          <a href="tel:+27765811531">076 581 1531</a>
+          <a href="mailto:hello@toursgo.co.za">hello@toursgo.co.za</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ToursGo</span>
+      <span>JOHANNESBURG · SOUTH AFRICA</span>
+    </div>
+  </div>
+</footer>
 
 <script>
-(() => {
-  const $ = id => document.getElementById(id);
-  const stage = $('stage'), row = $('row'), pill = $('pill'), vid = $('vid'), hair = $('hair');
-  const bg = $('bg'), nav = $('nav'), foot = $('foot'), rule = $('rule'), meta = $('meta');
-  const pins = pill.querySelectorAll('.pin');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const DUR = 2100;
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.classList.add('in-view');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
 
-  // flowing white lines + one dashed orange route
-  const svg = $('lines'), NS = 'http://www.w3.org/2000/svg';
-  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  for (let i = 0; i < 15; i++) {
-    const y0 = 980 - i * 62 + rnd() * 40, y1 = y0 - 420 - rnd() * 260;
-    const p = document.createElementNS(NS, 'path');
-    p.setAttribute('d', `M-60 ${y0} C 380 ${y0 - 40 - rnd()*120}, 720 ${y1 + 260 + rnd()*120}, 1500 ${y1}`);
-    p.setAttribute('stroke-width', (1.2 + rnd() * 2.7).toFixed(2));
-    p.setAttribute('opacity', (0.55 + rnd() * 0.3).toFixed(2));
-    svg.appendChild(p);
-  }
-  const route = document.createElementNS(NS, 'path');
-  route.setAttribute('d', 'M-40 760 C 300 700, 520 830, 820 690 S 1260 470, 1480 520');
-  route.setAttribute('class', 'route'); route.setAttribute('stroke-width', '2.2'); route.setAttribute('opacity', '.6');
-  svg.appendChild(route);
+  // passenger count -> vehicle logic (2 vehicles, 6 passengers each, excl. driver)
+  const SEATS_PER_VEHICLE = 6;
+  const MAX_PASSENGERS = 12;
 
-  const mobile = () => matchMedia('(max-width: 720px)').matches;
-  let anims = [];
+  function updatePaxNote(){
+    const paxInput = document.getElementById('pax');
+    const note = document.getElementById('pax-note');
+    const overflow = document.getElementById('pax-overflow');
+    let pax = parseInt(paxInput.value, 10);
 
-  function geometry() {
-    const fs = parseFloat(getComputedStyle(stage).fontSize);
-    if (mobile()) {
-      const W = innerWidth - 40;
-      return { fs, W, H: Math.round(W / 1.85) };
+    if(isNaN(pax) || pax < 1){
+      note.textContent = '';
+      overflow.style.display = 'none';
+      return;
     }
-    // widest pill that keeps the whole row inside the viewport
-    const parts = row.querySelectorAll('.part');
-    const words = parts[0].offsetWidth + parts[1].offsetWidth;
-    const W = Math.min(3.1 * fs, innerWidth - 2 * Math.max(20, 0.27 * fs) - words - 2 * 0.085 * fs);
-    return { fs, W, H: 1.62 * fs };
+
+    if(pax > MAX_PASSENGERS){
+      note.textContent = '';
+      overflow.style.display = 'block';
+      return;
+    }
+
+    overflow.style.display = 'none';
+    const vehiclesNeeded = Math.ceil(pax / SEATS_PER_VEHICLE);
+    note.textContent = vehiclesNeeded > 1
+      ? `Needs both vehicles (${vehiclesNeeded} vans)`
+      : `Fits in 1 vehicle`;
   }
 
-  function sizeVideo(g) {
-    // cover the final pill so it crops, never rescales, as the pill opens
-    const r = 16 / 9;
-    let w = g.W, h = w / r;
-    if (h < g.H) { h = g.H; w = h * r; }
-    vid.style.width = w + 'px'; vid.style.height = h + 'px';
+  function handleBooking(event){
+    event.preventDefault();
+    const pax = parseInt(document.getElementById('pax').value, 10);
+    if(pax > MAX_PASSENGERS){
+      document.getElementById('pax-overflow').style.display = 'block';
+      document.getElementById('pax').focus();
+      return false;
+    }
+
+    const tripType = document.getElementById('trip-type').value;
+    const from = document.getElementById('from').value.trim();
+    const to = document.getElementById('to').value.trim();
+    const date = document.getElementById('date').value;
+    const returnDate = document.getElementById('return-date').value;
+
+    let message = `Hi ToursGo, I'd like to book a ${tripType} trip.\n`;
+    message += `Pickup: ${from}\n`;
+    message += `Drop-off: ${to}\n`;
+    if(date) message += `Departure date: ${date}\n`;
+    if(tripType === 'Return' && returnDate) message += `Return date: ${returnDate}\n`;
+    message += `Passengers: ${pax}`;
+
+    const url = `https://wa.me/27615835581?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank');
+    return false;
   }
 
-  function build() {
-    anims.forEach(a => a.cancel()); anims = [];
-    const g = geometry(); sizeVideo(g);
-    const o = { duration: DUR, fill: 'both' };
-    const E1 = 'cubic-bezier(.5,0,.3,1)', E2 = 'cubic-bezier(.45,0,.3,1)', E3 = 'cubic-bezier(.4,0,.2,1)';
-    const a = (el, kf, opt = {}) => { const an = el.animate(kf, { ...o, ...opt }); an.pause(); anims.push(an); return an; };
+  function setTripType(btn){
+    document.querySelectorAll('.trip-toggle button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('trip-type').value = btn.dataset.trip;
 
-    if (mobile()) {
-      pill.style.width = g.W + 'px';
-      a(pill, [
-        { offset: 0,   height: '1.5px', clipPath: 'inset(0 50% round 999px)', easing: E1 },
-        { offset: .14, height: '1.5px', clipPath: 'inset(0 0% round 999px)', easing: E1 },
-        { offset: .30, height: g.H * .10 + 'px', clipPath: 'inset(0 0% round 999px)', easing: E2 },
-        { offset: .58, height: g.H * .55 + 'px', clipPath: 'inset(0 0% round 999px)', easing: E3 },
-        { offset: 1,   height: g.H + 'px', clipPath: 'inset(0 0% round 999px)' },
-      ]);
-      a(row, [
-        { offset: 0, rowGap: '0.03em' }, { offset: .14, rowGap: '0.03em' },
-        { offset: .58, rowGap: '0.06em' }, { offset: 1, rowGap: '0.1em' },
-      ]);
+    const returnField = document.getElementById('return-date-field');
+    const returnInput = document.getElementById('return-date');
+    if(btn.dataset.trip === 'Return'){
+      returnField.style.display = '';
+      returnInput.required = true;
     } else {
-      pill.style.height = g.H + 'px';
-      const f = g.fs;
-      a(pill, [
-        { offset: 0,   width: .012 * f + 'px', clipPath: 'inset(50% 0 round 999px)', easing: E1 },
-        { offset: .14, width: .012 * f + 'px', clipPath: 'inset(0% 0 round 999px)', easing: E1 },
-        { offset: .30, width: .16 * f + 'px',  clipPath: 'inset(0% 0 round 999px)', easing: E2 },
-        { offset: .58, width: g.H + 'px',      clipPath: 'inset(0% 0 round 999px)', easing: E3 },
-        { offset: 1,   width: g.W + 'px',      clipPath: 'inset(0% 0 round 999px)' },
-      ]);
-      a(row, [
-        { offset: 0, columnGap: '0.026em' }, { offset: .14, columnGap: '0.026em' },
-        { offset: .58, columnGap: '0.05em' }, { offset: 1, columnGap: '0.085em' },
-      ]);
+      returnField.style.display = 'none';
+      returnInput.required = false;
+      returnInput.value = '';
     }
-    a(hair, [{ offset: 0, opacity: 1 }, { offset: .14, opacity: 1 }, { offset: .30, opacity: 0 }, { offset: 1, opacity: 0 }]);
-    a(bg, [{ offset: 0, opacity: 0 }, { offset: .45, opacity: 0 }, { offset: .78, opacity: 1 }, { offset: 1, opacity: 1 }]);
-    const out = 'cubic-bezier(.2,.8,.2,1)';
-    a(nav, [{ offset: 0, transform: 'translateY(-140%)' }, { offset: .5, transform: 'translateY(-140%)', easing: out }, { offset: .86, transform: 'none' }, { offset: 1, transform: 'none' }]);
-    a(foot, [{ offset: 0, transform: 'translateY(160%)' }, { offset: .52, transform: 'translateY(160%)', easing: out }, { offset: .9, transform: 'none' }, { offset: 1, transform: 'none' }]);
-    a(rule, [{ offset: 0, transform: 'scaleX(0)' }, { offset: .4, transform: 'scaleX(0)', easing: E3 }, { offset: .95, transform: 'scaleX(1)' }, { offset: 1, transform: 'scaleX(1)' }]);
-    const fade = [{ offset: 0, opacity: 0 }, { offset: .8, opacity: 0 }, { offset: 1, opacity: 1 }];
-    pins.forEach(p => a(p, fade));
-    a(meta, fade);
   }
 
-  function play(rate = 1) {
-    return Promise.all(anims.map(an => { an.playbackRate = rate; an.play(); return an.finished; }));
+  function scrollToBooking(event){
+    event.preventDefault();
+    document.getElementById('booking-form').scrollIntoView({ behavior:'smooth', block:'center' });
+    document.getElementById('from').focus({ preventScroll:true });
+    return false;
   }
-  function finish() { anims.forEach(an => { an.playbackRate = 1; an.finish(); }); }
 
-  let busy = false;
-  async function replay() {
-    if (busy || reduce) return; busy = true;
-    try { await play(-1.35); await play(1); } catch (e) {}
-    busy = false;
+  function toggleCallMenu(event){
+    event.stopPropagation();
+    const menu = document.getElementById('call-menu');
+    menu.style.display = (menu.style.display === 'block') ? 'none' : 'block';
   }
-  pill.addEventListener('click', replay);
-
-  let rt;
-  addEventListener('resize', () => {
-    clearTimeout(rt);
-    rt = setTimeout(() => { build(); finish(); }, 120);
+  document.addEventListener('click', () => {
+    const menu = document.getElementById('call-menu');
+    if(menu) menu.style.display = 'none';
   });
 
-  const start = () => {
-    build();
-    if (reduce) { finish(); vid.pause(); vid.currentTime = 0.05; return; }
+  updatePaxNote();
+</script>
+
+
+<script>
+/* MotionSites dry run: hero motion (logo wipe, headline blur-in, route window reveal) */
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = id => document.getElementById(id);
+  const pill = $('rwPill'), vid = $('rwVid'), hair = $('rwHair'), trail = $('rwTrail'), van = $('rwVan');
+  const box = document.querySelector('.route-box');
+  const fadeEls = [box.querySelector('.rw-route'), box.querySelector('.route-labels'), box.querySelector('.route-meta')];
+  const logo = document.querySelector('header .logo svg');
+  const h1 = document.querySelector('.headline');
+
+  // wrap headline words, keeping the <em>
+  const words = [];
+  (function wrap(node){
+    [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(p => {
+          if (!p) return;
+          if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(p)); return; }
+          const s = document.createElement('span'); s.className = 'w'; s.textContent = p; words.push(s); frag.appendChild(s);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) wrap(n);
+    });
+  })(h1);
+
+  const len = trail.getTotalLength();
+  const placeVan = f => { const p = trail.getPointAtLength(len * f); van.setAttribute('transform', `translate(${p.x},${p.y})`); };
+  placeVan(0);
+
+  function sizeVideo(){
+    const W = pill.parentElement.clientWidth, H = W * 150 / 344;
+    let w = W, h = w * 9 / 16; if (h < H) { h = H; w = h * 16 / 9; }
+    vid.style.width = w + 'px'; vid.style.height = h + 'px';
+    return { W, H };
+  }
+
+  function finalState(){
+    sizeVideo(); hair.style.opacity = 0; placeVan(.5);
+    fadeEls.forEach(e => e.style.opacity = 1);
+  }
+  if (reduce) { finalState(); vid.removeAttribute('loop'); vid.currentTime = .05; return; }
+
+  let anims = [];
+  function reveal(){
+    const { W, H } = sizeVideo();
+    const E1 = 'cubic-bezier(.5,0,.3,1)', E2 = 'cubic-bezier(.45,0,.3,1)', E3 = 'cubic-bezier(.4,0,.2,1)';
+    const o = { duration: 2100, fill: 'both', delay: 350 };
+    anims = [
+      pill.animate([
+        { offset: 0,   width: '2px', clipPath: 'inset(50% 0 round 999px)', easing: E1 },
+        { offset: .14, width: '2px', clipPath: 'inset(0% 0 round 999px)', easing: E1 },
+        { offset: .30, width: H * .16 + 'px', clipPath: 'inset(0% 0 round 999px)', easing: E2 },
+        { offset: .58, width: H + 'px', clipPath: 'inset(0% 0 round 999px)', easing: E3 },
+        { offset: 1,   width: W + 'px', clipPath: 'inset(0% 0 round 999px)' },
+      ], o),
+      hair.animate([{ offset: 0, opacity: 1 }, { offset: .14, opacity: 1 }, { offset: .3, opacity: 0 }, { offset: 1, opacity: 0 }], o),
+      ...fadeEls.map((e, i) => e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: 1900 + i * 120, fill: 'both', easing: 'ease-out' })),
+      trail.animate([{ strokeDashoffset: len, strokeDasharray: `${len} ${len}` }, { strokeDashoffset: 0, strokeDasharray: `${len} ${len}` }],
+                    { duration: 1100, delay: 2000, easing: E3 }),
+    ];
+    pill.style.aspectRatio = 'auto'; pill.style.height = H + 'px';
+    // van drives A to B, pauses, loops (same rhythm as the old card)
+    const t0 = performance.now() + 3000;
+    (function drive(now){
+      const t = ((now - t0) / 4200) % 1;
+      if (now > t0) { const f = t < .8 ? t / .8 : 1; placeVan(f < .5 ? 2*f*f : 1 - Math.pow(-2*f + 2, 2) / 2); van.style.opacity = t > .9 ? (1 - t) * 10 : 1; }
+      requestAnimationFrame(drive);
+    })(performance.now());
+  }
+
+  addEventListener('resize', () => {
+    const { W, H } = sizeVideo();
+    anims.forEach(a => a.finish());
+    pill.style.width = W + 'px'; pill.style.height = H + 'px';
+  });
+
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+    logo.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)' }],
+                 { duration: 1100, delay: 150, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'both' });
+    words.forEach((w, i) => w.animate([
+      { opacity: 0, filter: 'blur(10px)', transform: 'translateY(.22em)' },
+      { opacity: 1, filter: 'blur(0)', transform: 'none' }],
+      { duration: 700, delay: 250 + i * 70, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' }));
     vid.play().catch(() => {});
-    play(1);
-  };
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(start);
+    reveal();
+  });
 })();
 </script>
 </body>
