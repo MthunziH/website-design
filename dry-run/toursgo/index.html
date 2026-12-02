@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ToursGo | Private Shuttle Service in Johannesburg</title>
+<meta name="description" content="Private point-to-point shuttle trips in Johannesburg and beyond. Two air-conditioned 7-seaters, never shared, with a fixed price upfront.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+html, body { background: #ffffff; }
+:root {
+  --paper: #F1F0EA;
+  --ink: #12141A;
+  --ink-soft: #3d414b;
+  --rule: #a9a8a2;
+  --accent: #FF4B26;
+  --fill: #d8d3cf;
+  --fs: min(14.5vh, 8.1vw);
+  --pad: max(20px, calc(var(--fs) * .27));
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+a, button { color: inherit; font: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.stage { position: relative; height: 100%; font-size: var(--fs); overflow: hidden; }
+
+/* paper + flowing lines */
+.bg { position: absolute; inset: 0; background: var(--paper); opacity: 0; }
+.bg svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bg path { fill: none; stroke: #fff; stroke-linecap: round; }
+.bg path.route { stroke: var(--accent); stroke-dasharray: 2 9; animation: drive 22s linear infinite; }
+@keyframes drive { to { stroke-dashoffset: -440; } }
+
+/* nav */
+.nav {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 3;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: max(18px, calc(var(--fs) * .16)) var(--pad) 0;
+  font-size: max(13px, 0.078em); font-weight: 500;
+  transform: translateY(-140%);
+}
+.nav ul { display: flex; gap: 1.9em; list-style: none; align-items: center; }
+.nav a { text-decoration: none; opacity: .86; transition: opacity .2s; }
+.nav a:hover { opacity: 1; }
+.brand { font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: -0.02em; opacity: 1 !important; }
+.brand b { color: var(--accent); font-weight: 700; }
+
+/* hero word */
+.hero {
+  position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%);
+  display: flex; flex-direction: column; align-items: center; z-index: 2;
+}
+h1 { font-weight: inherit; }
+.row {
+  display: flex; align-items: center; column-gap: 0.026em;
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+  letter-spacing: -0.055em; line-height: 0.8;
+}
+.part { display: block; white-space: nowrap; }
+.part.go { letter-spacing: -0.04em; }
+.pill {
+  position: relative; flex: none; display: block;
+  height: 1.62em; width: 0.012em;
+  border: 0; border-radius: 999px; overflow: hidden; cursor: pointer;
+  background: var(--fill);
+  clip-path: inset(50% 0 round 999px);
+}
+.pill video {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  object-fit: cover; object-position: center 62%;
+  pointer-events: none;
+}
+.pill .hair { position: absolute; inset: 0; background: #b9b9b9; }
+.pin {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  display: grid; place-items: center;
+  width: 0.2em; height: 0.2em; border-radius: 50%;
+  font: 500 0.085em/1 'IBM Plex Mono', monospace; letter-spacing: 0;
+  color: var(--ink); background: rgba(255,255,255,.88);
+  opacity: 0;
+}
+.pin { width: 2.3em; height: 2.3em; }
+.pin.a { left: 1.4em; }
+.pin.b { right: 1.4em; background: var(--accent); color: #fff; }
+.meta {
+  margin-top: calc(var(--fs) * .3);
+  font: 500 max(11px, 0.068em)/1 'IBM Plex Mono', monospace;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft);
+  opacity: 0;
+}
+.meta i { font-style: normal; color: var(--accent); }
+
+/* footer */
+.foot {
+  position: absolute; left: var(--pad); right: var(--pad); bottom: 0.2em; z-index: 3;
+  display: flex; align-items: flex-end; gap: 0.26em;
+  transform: translateY(160%);
+}
+.foot p {
+  width: 1.9em; flex: none;
+  font-size: max(13px, 0.074em); line-height: 1.5; color: var(--ink-soft);
+}
+.foot p::first-letter {
+  float: left; font: 700 3.1em/0.8 'Space Grotesk', sans-serif;
+  margin: 0.04em 0.08em 0 0; color: var(--ink);
+}
+.foot p { width: auto; max-width: 25em; }
+.rule { flex: 1; height: 1px; background: var(--rule); margin-bottom: 0.12em; transform: scaleX(0); }
+.actions { display: flex; align-items: center; gap: 1.1em; flex: none; font-size: max(13px, 0.078em); }
+.call { text-decoration: none; font-weight: 500; white-space: nowrap; }
+.call span { font-family: 'IBM Plex Mono', monospace; font-weight: 400; }
+.btn {
+  display: inline-flex; align-items: center; gap: .55em; white-space: nowrap;
+  padding: 0.95em 1.5em; border-radius: 999px;
+  background: #1b1b1b; color: #fff; text-decoration: none; font-weight: 600;
+  transition: background .25s, transform .25s;
+}
+.btn:hover { background: #000; transform: translateY(-1px); }
+.btn svg { width: 1.05em; height: 1.05em; transition: transform .25s; }
+.btn:hover svg { transform: translateX(3px); }
+
+/* phone */
+@media (max-width: 720px) {
+  .stage { --fs: min(15.4vw, 9vh); --pad: 20px; }
+  .nav { padding-top: 18px; font-size: 12.5px; }
+  .nav ul.right { display: none; }
+  .nav ul { gap: 1.2em; }
+  .nav .hide-sm { display: none; }
+  .hero { top: 44%; width: 100%; }
+  .row { flex-direction: column; column-gap: 0; row-gap: 0.03em; }
+  .pill { width: calc(100vw - 40px); height: 1.5px; clip-path: inset(0 50% round 999px); border-radius: 0.3em; }
+  .pin { font-size: 11px; }
+  .pin.a { left: 14px; } .pin.b { right: 14px; }
+  .meta { font-size: 10.5px; letter-spacing: .1em; margin-top: calc(var(--fs) * .32); }
+  .foot { flex-wrap: wrap; bottom: 18px; gap: 14px; }
+  .foot p { width: 100%; max-width: none; font-size: 13px; }
+  .rule { margin-bottom: 0; align-self: center; }
+  .actions { font-size: 13px; gap: 14px; }
+  .btn { padding: 0 18px; height: 40px; }
+  .call .lbl { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bg path.route { animation: none; }
+}
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+  <div class="bg" id="bg" aria-hidden="true"><svg id="lines" viewBox="0 0 1440 900" preserveAspectRatio="none"></svg></div>
+
+  <nav class="nav" id="nav" aria-label="Main">
+    <ul>
+      <li><a class="brand" href="https://toursgo.co.za/">Tours<b>Go</b></a></li>
+      <li class="hide-sm"><a href="https://toursgo.co.za/#fleet">Fleet</a></li>
+      <li><a href="https://toursgo.co.za/#trust">Why us</a></li>
+      <li><a href="https://toursgo.co.za/#how">How it works</a></li>
+    </ul>
+    <ul class="right">
+      <li><a href="tel:+27839948687">083 994 8687</a></li>
+      <li><a href="https://wa.me/27615835581">WhatsApp</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero">
+    <h1>
+      <span class="sr">ToursGo: private point-to-point shuttles in Johannesburg</span>
+      <span class="row" id="row" aria-hidden="true">
+        <span class="part">TOURS</span>
+        <button class="pill" id="pill" type="button" aria-label="Replay intro" tabindex="-1">
+          <video id="vid" muted playsinline loop preload="auto"
+            src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260815_032550_0386fe58-a20f-497e-bb07-d1266749cc01.mp4"></video>
+          <span class="hair" id="hair"></span>
+          <span class="pin a">A</span>
+          <span class="pin b">B</span>
+        </button>
+        <span class="part go">GO</span>
+      </span>
+    </h1>
+    <p class="meta" id="meta">Private <i>·</i> Never shared <i>·</i> Fixed price upfront</p>
+  </div>
+
+  <footer class="foot" id="foot">
+    <p>Point A to point B, and nobody else on board. Two air-conditioned 7-seaters for trips across Johannesburg and beyond. You name the pickup and drop-off; we quote the fare before you travel.</p>
+    <span class="rule" id="rule" aria-hidden="true"></span>
+    <div class="actions">
+      <a class="call" href="tel:+27765811531"><span class="lbl">Or call </span><span>076 581 1531</span></a>
+      <a class="btn" href="https://wa.me/27615835581">Book on WhatsApp
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+      </a>
+    </div>
+  </footer>
+</main>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const stage = $('stage'), row = $('row'), pill = $('pill'), vid = $('vid'), hair = $('hair');
+  const bg = $('bg'), nav = $('nav'), foot = $('foot'), rule = $('rule'), meta = $('meta');
+  const pins = pill.querySelectorAll('.pin');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DUR = 2100;
+
+  // flowing white lines + one dashed orange route
+  const svg = $('lines'), NS = 'http://www.w3.org/2000/svg';
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 15; i++) {
+    const y0 = 980 - i * 62 + rnd() * 40, y1 = y0 - 420 - rnd() * 260;
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', `M-60 ${y0} C 380 ${y0 - 40 - rnd()*120}, 720 ${y1 + 260 + rnd()*120}, 1500 ${y1}`);
+    p.setAttribute('stroke-width', (1.2 + rnd() * 2.7).toFixed(2));
+    p.setAttribute('opacity', (0.55 + rnd() * 0.3).toFixed(2));
+    svg.appendChild(p);
+  }
+  const route = document.createElementNS(NS, 'path');
+  route.setAttribute('d', 'M-40 760 C 300 700, 520 830, 820 690 S 1260 470, 1480 520');
+  route.setAttribute('class', 'route'); route.setAttribute('stroke-width', '2.2'); route.setAttribute('opacity', '.6');
+  svg.appendChild(route);
+
+  const mobile = () => matchMedia('(max-width: 720px)').matches;
+  let anims = [];
+
+  function geometry() {
+    const fs = parseFloat(getComputedStyle(stage).fontSize);
+    if (mobile()) {
+      const W = innerWidth - 40;
+      return { fs, W, H: Math.round(W / 1.85) };
+    }
+    // widest pill that keeps the whole row inside the viewport
+    const parts = row.querySelectorAll('.part');
+    const words = parts[0].offsetWidth + parts[1].offsetWidth;
+    const W = Math.min(3.1 * fs, innerWidth - 2 * Math.max(20, 0.27 * fs) - words - 2 * 0.085 * fs);
+    return { fs, W, H: 1.62 * fs };
+  }
+
+  function sizeVideo(g) {
+    // cover the final pill so it crops, never rescales, as the pill opens
+    const r = 16 / 9;
+    let w = g.W, h = w / r;
+    if (h < g.H) { h = g.H; w = h * r; }
+    vid.style.width = w + 'px'; vid.style.height = h + 'px';
+  }
+
+  function build() {
+    anims.forEach(a => a.cancel()); anims = [];
+    const g = geometry(); sizeVideo(g);
+    const o = { duration: DUR, fill: 'both' };
+    const E1 = 'cubic-bezier(.5,0,.3,1)', E2 = 'cubic-bezier(.45,0,.3,1)', E3 = 'cubic-bezier(.4,0,.2,1)';
+    const a = (el, kf, opt = {}) => { const an = el.animate(kf, { ...o, ...opt }); an.pause(); anims.push(an); return an; };
+
+    if (mobile()) {
+      pill.style.width = g.W + 'px';
+      a(pill, [
+        { offset: 0,   height: '1.5px', clipPath: 'inset(0 50% round 999px)', easing: E1 },
+        { offset: .14, height: '1.5px', clipPath: 'inset(0 0% round 999px)', easing: E1 },
+        { offset: .30, height: g.H * .10 + 'px', clipPath: 'inset(0 0% round 999px)', easing: E2 },
+        { offset: .58, height: g.H * .55 + 'px', clipPath: 'inset(0 0% round 999px)', easing: E3 },
+        { offset: 1,   height: g.H + 'px', clipPath: 'inset(0 0% round 999px)' },
+      ]);
+      a(row, [
+        { offset: 0, rowGap: '0.03em' }, { offset: .14, rowGap: '0.03em' },
+        { offset: .58, rowGap: '0.06em' }, { offset: 1, rowGap: '0.1em' },
+      ]);
+    } else {
+      pill.style.height = g.H + 'px';
+      const f = g.fs;
+      a(pill, [
+        { offset: 0,   width: .012 * f + 'px', clipPath: 'inset(50% 0 round 999px)', easing: E1 },
+        { offset: .14, width: .012 * f + 'px', clipPath: 'inset(0% 0 round 999px)', easing: E1 },
+        { offset: .30, width: .16 * f + 'px',  clipPath: 'inset(0% 0 round 999px)', easing: E2 },
+        { offset: .58, width: g.H + 'px',      clipPath: 'inset(0% 0 round 999px)', easing: E3 },
+        { offset: 1,   width: g.W + 'px',      clipPath: 'inset(0% 0 round 999px)' },
+      ]);
+      a(row, [
+        { offset: 0, columnGap: '0.026em' }, { offset: .14, columnGap: '0.026em' },
+        { offset: .58, columnGap: '0.05em' }, { offset: 1, columnGap: '0.085em' },
+      ]);
+    }
+    a(hair, [{ offset: 0, opacity: 1 }, { offset: .14, opacity: 1 }, { offset: .30, opacity: 0 }, { offset: 1, opacity: 0 }]);
+    a(bg, [{ offset: 0, opacity: 0 }, { offset: .45, opacity: 0 }, { offset: .78, opacity: 1 }, { offset: 1, opacity: 1 }]);
+    const out = 'cubic-bezier(.2,.8,.2,1)';
+    a(nav, [{ offset: 0, transform: 'translateY(-140%)' }, { offset: .5, transform: 'translateY(-140%)', easing: out }, { offset: .86, transform: 'none' }, { offset: 1, transform: 'none' }]);
+    a(foot, [{ offset: 0, transform: 'translateY(160%)' }, { offset: .52, transform: 'translateY(160%)', easing: out }, { offset: .9, transform: 'none' }, { offset: 1, transform: 'none' }]);
+    a(rule, [{ offset: 0, transform: 'scaleX(0)' }, { offset: .4, transform: 'scaleX(0)', easing: E3 }, { offset: .95, transform: 'scaleX(1)' }, { offset: 1, transform: 'scaleX(1)' }]);
+    const fade = [{ offset: 0, opacity: 0 }, { offset: .8, opacity: 0 }, { offset: 1, opacity: 1 }];
+    pins.forEach(p => a(p, fade));
+    a(meta, fade);
+  }
+
+  function play(rate = 1) {
+    return Promise.all(anims.map(an => { an.playbackRate = rate; an.play(); return an.finished; }));
+  }
+  function finish() { anims.forEach(an => { an.playbackRate = 1; an.finish(); }); }
+
+  let busy = false;
+  async function replay() {
+    if (busy || reduce) return; busy = true;
+    try { await play(-1.35); await play(1); } catch (e) {}
+    busy = false;
+  }
+  pill.addEventListener('click', replay);
+
+  let rt;
+  addEventListener('resize', () => {
+    clearTimeout(rt);
+    rt = setTimeout(() => { build(); finish(); }, 120);
+  });
+
+  const start = () => {
+    build();
+    if (reduce) { finish(); vid.pause(); vid.currentTime = 0.05; return; }
+    vid.play().catch(() => {});
+    play(1);
+  };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(start);
+})();
+</script>
+</body>
+</html>
